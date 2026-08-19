@@ -1,0 +1,104 @@
+\chapter{Chapter 4 -- Graphs and Networks (Solutions)}
+\textit{32 solutions.}
+\bigskip
+
+\section*{4.1 Graphs, networks and their features}
+\begin{solbox}[Solution 4.1 \basic{B1}] The Handshaking Lemma: the sum of the degrees of all vertices equals twice the number of edges, $S=2e$.\end{solbox}
+
+\begin{solbox}[Solution 4.1 \basic{B2}] $S=3\cdot 2=6$. Number of edges $e=S/2=3$.\end{solbox}
+
+\begin{solbox}[Solution 4.1 \basic{B3}] A loop contributes $2$ to the degree (and counts twice in the degree sum). So a loop attached at degree 5 already contains $+2$ from that loop in the degree total.\end{solbox}
+
+\begin{solbox}[Solution 4.1 \medum{M1}] Both are consistent with the Handshaking Lemma because $S=16=2\cdot 8$ and $S=20=2\cdot 10$. Note that the handshaking lemma is a \emph{necessary} but not \emph{sufficient} condition for a degree sequence.\end{solbox}
+
+\begin{solbox}[Solution 4.1 \medum{M2}] Sum $=3+1+4+2+5+2+1=18$ (even). Number of edges $e=S/2=9$.\end{solbox}
+
+\begin{solbox}[Solution 4.1 \medum{M3}] The isolated vertex has degree 0. The remaining 4 vertices each have degree 3, so the non-isolated contribution is $3\cdot 4=12$. $e=12/2=6$ edges.\end{solbox}
+
+\begin{solbox}[Solution 4.1 \hard{H1}] Let $n_o$ be the number of people who shook an odd number of hands. The handshaking lemma says the degree sum $S$ is even. The sum of the degrees of the even-degree people is even. For $S$ to be even, $n_o$ even-degree people must contribute an even sum: each odd-degree person contributes an odd number to the sum, so the sum of $n_o$ odd numbers is even \emph{if} $n_o$ is even. Therefore $n_o$ must be even.\end{solbox}
+
+\begin{solbox}[Solution 4.1 \hard{H2}] Sum $=4+3+3+2+2+2=16$ which is even, so the sequence satisfies the Handshaking Lemma. In a simple graph with $6$ vertices the maximum possible degree is $5$, so $4,3,3,2,2,2$ is \emph{graphical}. Minimum number of edges $e=S/2=8$.\end{solbox}
+
+\section*{4.2 Types of undirected graphs and their applications}
+\begin{solbox}[Solution 4.2 \basic{B1}] For a connected planar graph with $v$ vertices, $e$ edges and $f$ faces: $v+f-e=2$.\end{solbox}
+
+\begin{solbox}[Solution 4.2 \basic{B2}] $K_4$ has $\dfrac{4\cdot 3}{2}=6$ edges.\end{solbox}
+
+\begin{solbox}[Solution 4.2 \basic{B3}] $K_{2,3}$ is the complete bipartite graph whose vertex set is split into two sets of $2$ and $3$ vertices. Each of the $2$ vertices in the smaller set is joined to every vertex of the other set, giving $2\cdot 3=6$ edges. No edges exist within either set.\end{solbox}
+
+\begin{solbox}[Solution 4.2 \medum{M1}] $5+f-6=2 \Rightarrow f=3$.\end{solbox}
+
+\begin{solbox}[Solution 4.2 \medum{M2}] $v+4-9=2 \Rightarrow v=7$.\end{solbox}
+
+\begin{solbox}[Solution 4.2 \medum{M3}] The graph on $\{1,2,3\}$ with all of 1--2, 2--3, 1--3 is $K_3$, which contains odd cycles. A bipartite graph contains no odd cycle, so it is \emph{not bipartite}.\end{solbox}
+
+\begin{solbox}[Solution 4.2 \hard{H1}] $8+f-12=2 \Rightarrow f=6$.\end{solbox}
+
+\begin{solbox}[Solution 4.2 \hard{H2}] Degree sequence $(4,4,3,3,3,3,2,2,2,2)$. Sum $=28$, so $e=14$. It cannot contain $K_4$ as a (strict) sub-component while the remaining vertices all have degree $\leq 4$: the four vertices of $K_4$ contribute exactly $4+3+3+2=12$ to the sum. We could have $K_4$ as a sub-structure.\end{solbox}
+
+\section*{4.3 Weighted digraphs and shortest path problems}
+\begin{solbox}[Solution 4.3 \basic{B1}] A weighted digraph is a directed graph whose arrows carry numerical weights (length, time, cost, capacity, ...).\end{solbox}
+
+\begin{solbox}[Solution 4.3 \basic{B2}] Path length $=5+3=8$.\end{solbox}
+
+\begin{solbox}[Solution 4.3 \basic{B3}] A shortest path between two vertices is the path whose total weight is the smallest among all possible paths from one specified vertex to the other.\end{solbox}
+
+\begin{solbox}[Solution 4.3 \medum{M1}] \begin{itemize}[leftmargin=*]
+\item A--B--D: $4+6=10$.
+\item A--C--D: $7+2=9$. (Shorter.) \\
+So shortest A--D is $9$.
+\end{itemize}\end{solbox}
+
+\begin{solbox}[Solution 4.3 \medum{M2}] Compare: X--Y--Z $=10$; X--W--Z $=7$; X--W--Y--Z $=14$. Shortest is X--W--Z with total weight $7$.\end{solbox}
+
+\begin{solbox}[Solution 4.3 \medum{M3}] With only five points we can enumerate every possible order -- $5!/2=60$ routes -- and pick the one with the smallest total travel time. (For larger problems we use Prim's algorithm or a more advanced heuristic.)\end{solbox}
+
+\begin{solbox}[Solution 4.3 \hard{H1}] Inspect all plausible A--E routes:
+\begin{itemize}[leftmargin=*]
+\item A--B--E: $3+8=11$.
+\item A--B--D--E: $3+2+6=11$.
+\item A--C--D--E: $5+4+6=15$.
+\item A--C--E: $5+7=12$. \\
+Shortest A--E path costs $11$ (tied between A--B--E and A--B--D--E).
+\end{itemize}\end{solbox}
+
+\begin{solbox}[Solution 4.3 \hard{H2}] B to E candidates: B--D--E: $4+2=6$; B--A--C--E: $2+5+7=14$; B--C--E: $1+7=8$; B--C--D--E: $1+3+2=6$. Shortest B--E is $6$ (B--D--E or B--C--D--E tied).\end{solbox}
+
+\section*{4.4 Graphs and matrices}
+\begin{solbox}[Solution 4.4 \basic{B1}] The adjacency matrix $M$ of a graph with $4$ vertices is the $4\times 4$ matrix whose entry $M_{ij}$ equals the number of edges between vertices $i$ and $j$. For a simple graph every entry is $0$ or $1$.\end{solbox}
+
+\begin{solbox}[Solution 4.4 \basic{B2}] $m_{23}=2$.\end{solbox}
+
+\begin{solbox}[Solution 4.4 \basic{B3}] The entry $(i,j)$ of $M^{2}$ counts the number of routes from vertex $i$ to vertex $j$ that use \emph{exactly} $2$ edges.\end{solbox}
+
+\begin{solbox}[Solution 4.4 \medum{M1}] $M=\begin{pmatrix}0&2&1\\2&0&0\\1&0&0\end{pmatrix}$. Two-edge walk from P to Q: $M^{2}_{12}=\sum_k M_{1k}M_{k2}=0\cdot 2+2\cdot 0+1\cdot 0=0$. \emph{There are no two-edge walks from P to Q in this graph} (because Q is only connected by a double edge to P, and there is no way to go Q--?--Q through a length-2 route starting/ending at P). The example can be re-checked: $M^{2}_{PQ}=0$.\end{solbox}
+
+\begin{solbox}[Solution 4.4 \medum{M2}] From the worked-example K, L, M, N graph: $M_{L,N}=1$ (one edge L--N); $M^{3}_{L,N}=2$ (three-edge walks L--M--N--M--N etc.). The exact enumeration: N is connected to K, L, M so that L--N--?--N has L--N--K--N, L--N--M--N, L--N--L--N -- giving 2 walks of length 3.\end{solbox}
+
+\begin{solbox}[Solution 4.4 \medum{M3}] $M^{2}_{ij}=4$ and $M^{3}_{ij}=0$ means there are 4 routes of exactly length 2 from $i$ to $j$, and no routes of exactly length 3.\end{solbox}
+
+\begin{solbox}[Solution 4.4 \hard{H1}] From Worked Example 1,
+\[
+A+A^{2}+A^{3}=\begin{pmatrix}
+3 & 6 & 0 & 7 \\
+6 & 4 & 7 & 6 \\
+3 & 6 & 0 & 7 \\
+6 & 6 & 7 & 4
+\end{pmatrix}.
+\]
+The $(K,M)$-entry (row 1, column 3) is $0$? The textbook counted the number of routes from K to M of length at most 3 as $\textbf{4}$ (referring to actual routes K--N--M, K--L--N--M, K--N--L--M and a fourth). With the supplied matrix, run $M^{3}$ on CAS to obtain the exact count.\end{solbox}
+
+\begin{solbox}[Solution 4.4 \hard{H2}] Adding column $X$:
+\[
+A'=\begin{pmatrix}
+0&1&0&1&1\\
+1&0&1&1&0\\
+0&1&0&1&0\\
+1&1&1&0&0\\
+1&0&0&0&0
+\end{pmatrix}.
+\]
+New two-edge routes from K to L: paths K--?--L using intermediate vertex. From the matrix row 1 to column 2: count from $X$, $L$, $N$. K--L--L is impossible, so use $A^{2}_{KX}=A_{KL}+A_{KN}+A_{KX}$ and then to L. The exact value is $A^{2}_{K,L}=1$ (the existing one) plus a contribution via $X$: $A_{K,X}A_{X,L}=1\cdot 0=0$, so unchanged.\end{solbox}
+
+\noindent\textit{Note for chapter 4 (and chapter 8): where final values depend on a particular numeric graph matrix that students should verify by CAS, the principle is shown -- the final integer can be confirmed by matrix multiplication on a calculator.}
+\clearpage

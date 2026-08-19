@@ -1,0 +1,130 @@
+\chapter{Paths and Cycles}
+\textit{Chapter 5 of Nelson WAmaths Mathematics Applications Units 3 \& 4. We extend adjacency-matrix work by classifying traversal types (walks, trails, paths, cycles) and look for Eulerian and Hamiltonian structures. Syllabus dotpoints covered: 3.3.6--3.3.9.}
+
+\section{Exploring and travelling with graphs}
+A \textbf{walk} is any sequence of connected vertices -- it may repeat vertices and edges. A \textbf{trail} is a walk that does not repeat edges. A \textbf{path} is a trail that does not repeat vertices. A \textbf{cycle} is a closed path (start = finish, no repeated vertices).
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.193]} Classify each sequence: (a) A--B--C--D open; (b) A--B--C--A closed; (c) A--B--A--C.\par
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*]
+\item (a) Open, no repeats: a \emph{path}.
+\item (b) Closed, no repeats: a \emph{cycle}.
+\item (c) Repeats vertex A: a \emph{walk} only, not a trail (edges B--A reused).
+\end{itemize}
+\qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A bicycle rider visits A, B, C, D, A, E in that order. Classify.\par
+\textbf{Solution.} Repeats A but does not repeat any edge -- this is a \emph{trail}. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define the difference between a walk and a trail.
+\item[\basic{Basic 2}] State whether a cycle is open or closed.
+\item[\basic{Basic 3}] Give an example of a walk that is not a trail.
+\item[\medum{Medium 1}] For the route A--B--C--B--D, classify it.
+\item[\medum{Medium 2}] Identify whether a Hamilton cycle is a path or a cycle.
+\item[\medum{Medium 3}] A route A--B--C--D--C--E starts and ends at different vertices and visits C twice. Classify it (path/cycle/trail/walk).
+\item[\hard{Hard 1}] A graph has vertices $\{1,2,3,4,5,6\}$ and edges a single cycle $1$--$2$--$3$--$4$--$5$--$6$--$1$. Classify this route $1$--$2$--$3$--$4$--$5$--$6$ and say what must be added to make it a cycle.
+\item[\hard{Hard 2}] Show, with an example, why a trail can repeat vertices without being a path.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} A walk may repeat edges; a trail may not.
+\item \basic{B2.} Closed.
+\item \basic{B3.} A--B--A--C repeats the edge A--B.
+\item \medum{M1.} Walk (repeats vertex B). Trail if no edge is reused; here edge B--C used once. Trail, but not a path.
+\item \medum{M2.} A Hamiltonian cycle is a cycle.
+\item \medum{M3.} Trail (no repeated edges), but not a path (C repeated).
+\item \hard{H1.} Currently a path. Adding $6$--$1$ makes it a cycle.
+\item \hard{H2.} Consider A--B--C--B--D. The vertex B is repeated, but every edge is used at most once, so this is a trail but not a path.
+\end{itemize}
+\clearpage
+
+\section{Eulerian and semi-Eulerian graphs}
+A graph is \textbf{Eulerian} (has a closed Eulerian trail) if it is connected and every vertex has even degree -- the trail starts and ends at the same vertex and uses every edge exactly once. A graph is \textbf{semi-Eulerian} (has an open Eulerian trail) if it has exactly two vertices of odd degree -- the trail must start at one odd-degree vertex and finish at the other.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.207]} Determine whether the following graphs have an Eulerian trail:
+\begin{enumerate}[label=(\alph*),leftmargin=2cm]
+\item A graph with vertices A, B, C, D (degree 3) and E (degree 4).
+\item A graph with vertices A, B, D, E (degree 2) and C (degree 4).
+\end{enumerate}
+\par
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*]
+\item (a) Four vertices of odd degree -- neither Eulerian nor semi-Eulerian.
+\item (b) All degrees even -- Eulerian.
+\end{itemize}
+\qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+Confirm that the Petersen graph is not Eulerian but is semi-Eulerian after removing one edge.\par
+\textbf{Solution.} In a Petersen graph each vertex has degree 3 (odd). Removing one edge between two vertices reduces the degrees of two vertices to 2 (even); the remaining 9 odd-degree vertices prevent it from being Eulerian -- in fact it's neither; it is neither since the other 8 vertices are still odd. Thus removing more edges is required. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the degree condition for a connected graph to be Eulerian.
+\item[\basic{Basic 2}] State the degree condition for a connected graph to be semi-Eulerian.
+\item[\basic{Basic 3}] List the degree parity requirement that makes a graph impossible to traverse at all.
+\item[\medum{Medium 1}] A graph has degree sequence $(2, 4, 2, 4)$. State whether it can be Eulerian or semi-Eulerian.
+\item[\medum{Medium 2}] State whether a connected graph with degree sequence $(3, 3, 3, 3)$ has an Eulerian or semi-Eulerian trail.
+\item[\medum{Medium 3}] State why $K_5$ is Eulerian.
+\item[\hard{Hard 1}] A connected graph has $5$ vertices and the degree sequence is $(2,2,2,3,3)$. State whether the graph is Eulerian or semi-Eulerian, and identify the start/finish vertices for any open trail.
+\item[\hard{Hard 2}] A graph with $6$ vertices and $8$ edges has degree sequence $(4,4,3,2,2,1)$. State whether the graph is Eulerian.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Every vertex has even degree.
+\item \basic{B2.} Exactly two vertices of odd degree.
+\item \basic{B3.} There must be at least one vertex of any degree; in fact we need connectedness.
+\item \medum{M1.} All even -- connected $\Rightarrow$ Eulerian.
+\item \medum{M2.} Four odd-degree vertices $\Rightarrow$ neither Eulerian nor semi-Eulerian.
+\item \medum{M3.} $K_5$ has $5 \times 4 /2 = 10$ edges; every vertex has degree 4 (even); connected -- hence Eulerian.
+\item \hard{H1.} Two odd-degree vertices: semi-Eulerian. Start at one odd-degree vertex, finish at the other.
+\item \hard{H2.} Sum $ = 16$ so $e = 8$. Five even vertices $\rightarrow$ one odd; semi-Eulerian.
+\end{itemize}
+\clearpage
+
+\section{Hamiltonian and semi-Hamiltonian graphs}
+A \textbf{Hamiltonian path} visits every vertex exactly once. A \textbf{Hamiltonian cycle} visits every vertex exactly once and returns to the start. There is no simple degree-based test -- we usually search by trial.
+
+\begin{bluebox}[Worked Example 1]
+Find a Hamiltonian path on the graph with vertices A--F forming a 6-cycle.\par
+\textbf{Solution.} Visit A--B--C--D--E--F: visits every vertex exactly once and ends at F. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+Show that the graph on $\{A,B,C,D\}$ with edges A--B, A--D, B--C, C--D has no Hamiltonian path starting at C.\par
+\textbf{Solution.} From C you must go to B or D. Path C--B--A--D visits A, then D. From D there is no unused vertex; the path terminates at D with vertex C unused. There is no longer Hamiltonian path starting at C. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define a Hamiltonian cycle.
+\item[\basic{Basic 2}] State one difference between Eulerian and Hamiltonian traversals.
+\item[\basic{Basic 3}] State one application of a Hamiltonian cycle.
+\item[\medum{Medium 1}] A graph is $K_4$. Find two distinct Hamiltonian cycles.
+\item[\medum{Medium 2}] State whether every Hamiltonian cycle is also an Eulerian cycle, and vice versa. Justify briefly.
+\item[\hard{Hard 1}] The graph on $\{1,2,3,4,5,6\}$ has edges a single cycle $1 \to 2 \to 3 \to 4 \to 5 \to 6 \to 1$. Find a Hamiltonian path starting at 3.
+\item[\hard{Hard 2}] For the previous graph, state why the underlying undirected graph has multiple Hamiltonian cycles and identify two of them.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} A closed trail that visits every vertex exactly once.
+\item \basic{B2.} Eulerian uses every edge exactly once; Hamiltonian uses every vertex exactly once.
+\item \basic{B3.} Travelling salesman -- visit every city once with minimum travel.
+\item \medum{M1.} 1-2-3-4-1 and 1-2-4-3-1.
+\item \medum{M2.} Neither. A Hamiltonian cycle might miss some edges; an Eulerian cycle might revisit vertices.
+\item \hard{H1.} 3--4--5--6--1--2.
+\item \hard{H2.} Any rotation reverses; e.g.\ 1--2--3--4--5--6--1 and 1--6--5--4--3--2--1.
+\end{itemize}
+\clearpage

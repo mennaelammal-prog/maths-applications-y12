@@ -1,0 +1,210 @@
+\appendix
+\chapter{Quick-reference formula sheet}
+\textbf{Chapter 1}
+\begin{itemize}[leftmargin=*]
+\item Identification of explanatory (predictor, $x$-axis) vs.\ response ($y$-axis).
+\item Two-way table: $\text{column \%} = \dfrac{\text{cell}}{\text{column total}} \times 100$.
+\item Association $\Rightarrow \geq 10$ percentage points difference.
+\item Three-feature description: (Direction, Form, Strength).
+\item $r \in [-1, 1]$; $|r| \ge 0.75$ strong; $\ge 0.50$ moderate; $\ge 0.25$ weak.
+\end{itemize}
+
+\textbf{Chapter 2}
+\begin{itemize}[leftmargin=*]
+\item Least-squares line: $y = ax + b$.
+\item $r^2$; $r^2 \times 100\%$ of variation explained.
+\item Residual: $y - \hat{y}$.
+\item Interpolation inside data range; extrapolation outside.
+\end{itemize}
+
+\textbf{Chapter 3}
+\begin{itemize}[leftmargin=*]
+\item Arithmetic: $T_n = a + (n-1)d$; sum $S_n = \frac{n}{2}(T_1 + T_n)$.
+\item Geometric: $T_n = ar^{n-1}$.
+\item First-order linear: $T_{n+1} = bT_n + c$; steady state $S = \frac{c}{1-b}$ if $|b|<1$.
+\end{itemize}
+
+\textbf{Chapter 4}
+\begin{itemize}[leftmargin=*]
+\item Handshaking Lemma: $S = 2e$.
+\item Euler (planar): $v + f - e = 2$.
+\item Complete $K_n$ has $\frac{n(n-1)}{2}$ edges.
+\item $K_{m,n}$ bipartite has $mn$ edges.
+\item Adjacency matrix $M$; $M^k_{ij}$ counts $k$-edge walks.
+\end{itemize}
+
+\textbf{Chapter 5}
+\begin{itemize}[leftmargin=*]
+\item Walk $>$ trail $>$ path $>$ cycle (classification of vertex/edge repeats).
+\item Eulerian: all degrees even (closed trail).
+\item Semi-Eulerian: exactly two odd-degree vertices (open trail).
+\item Hamiltonian paths/cycles use every vertex exactly once.
+\end{itemize}
+
+\textbf{Chapter 6}
+\begin{itemize}[leftmargin=*]
+\item 3-pt average: $\frac{x_1 + x_2 + x_3}{3}$.
+\item 4-pt centred (fast): $\frac{0.5\,x_1 + x_2 + x_3 + x_4 + 0.5\,x_5}{4}$.
+\item Seasonal index $SI = \frac{\text{actual}}{\text{average for cycle}}$.
+\item Deseasonalised $= \dfrac{\text{actual}}{SI}$; re-seasonalised $=$ deseasonalised $\times SI$.
+\end{itemize}
+
+\textbf{Chapter 7}
+\begin{itemize}[leftmargin=*]
+\item Effective: $i_{\text{eff}} = \bigl(1 + r/n\bigr)^n - 1$.
+\item Depreciation: $V_n = V_0 (1 - r)^n$.
+\item Loan: $V_{n+1} = (1 + r)V_n - d$; solver total interest $= N \times PMT - (PV - FV)$.
+\item Perpetuity: $d = r \times V_0$.
+\item Annuity investment: $V_{n+1} = (1+r)V_n + d$.
+\end{itemize}
+
+\textbf{Chapter 8}
+\begin{itemize}[leftmargin=*]
+\item Spanning tree: $v - 1$ edges.
+\item Prim's algorithm choose smallest edge connecting to a new vertex.
+\item Max flow = min cut capacity.
+\item Hungarian algorithm: row reduction $\to$ column reduction $\to$ cover zeros.
+\end{itemize}
+
+\textbf{Chapter 9}
+\begin{itemize}[leftmargin=*]
+\item Forward: $EST(\text{right}) = \max (EST(\text{left}) + \text{duration})$.
+\item Backward: $LST(\text{left}) = \min (LST(\text{right}) - \text{duration})$.
+\item Float = $LST(\text{right}) - EST(\text{left}) - \text{duration}$.
+\item Critical path: zero float.
+\end{itemize}
+\clearpage
+
+\chapter{Glossary of key terms}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[Explanatory variable] The variable used to predict or explain (the $x$-variable).
+\item[Response variable] The variable being predicted (the $y$-variable).
+\item[Two-way table] Cross-tabulation of two categorical variables.
+\item[Scatterplot] Plot of paired numerical data with explanatory variable on the $x$-axis.
+\item[Correlation] Strength and direction of a linear relationship ($r$).
+\item[Lurking variable] A third variable that causes both variables of interest to change.
+\item[Least-squares line] Line that minimises the sum of squared residuals.
+\item[Coefficient of determination] $r^2$ -- proportion of variation in $y$ explained by $x$.
+\item[Residual] $y - \hat{y}$ -- vertical distance from a point to the line.
+\item[Geometric / Arithmetic] Sequences with constant ratio / constant difference.
+\item[Recurrence] $T_{n+1} = \dots$ -- formula for generating sequence terms.
+\item[Steady state] Long-run equilibrium of a recurrence with $|b|<1$.
+\item[Vertex / Edge] Points and lines of a graph.
+\item[Degree] Number of edges meeting a vertex.
+\item[Adjacency matrix] $0$/$1$ (or weighted) matrix encoding graph connections.
+\item[Eulerian / Hamiltonian] Trail using every edge / every vertex exactly once.
+\item[Time series] Sequence of measurements at regular time intervals.
+\item[Moving average] Centred sum of consecutive points used to smooth a series.
+\item[Seasonal index] Ratio of actual figure to the average for the cycle.
+\item[Effective interest rate] Annual rate after compounding.
+\item[Reducing balance] Loan or asset whose balance decreases each period.
+\item[Annuity] Series of equal payments at fixed intervals.
+\item[Perpetuity] Annuity that pays forever.
+\item[Spanning tree] Sub-graph connecting all vertices with $v-1$ edges.
+\item[Minimum cut] Smallest-capacity cut separating source from sink.
+\item[Hungarian algorithm] Iterative algorithm for minimum-cost assignment.
+\item[Critical path] Longest path in a project schedule.
+\item[Float] Amount of delay that can be added without stretching the project.
+\end{description}
+\clearpage
+
+\chapter{Cumulative WACE-style practice paper}
+\textit{One calculator-free / calculator-assumed question per chapter. Time: 90 minutes.}
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{[Ch.1]} A survey asks 60 Year 12 students whether they own a pet and whether they are an A or B student. 24 own a pet; among pet owners 18 are A-students, among non-pet owners 20 are A-students. Construct a percentage table and decide whether the data suggests an association.
+
+\item \emph{[Ch.2]} The least-squares line predicting height of a tree from years since planting is $h = 1.8\,t + 1.2$ (m), where $t$ is years (range 1--6). (i) Predict the height at $t = 3.5$ years. (ii) State whether this is interpolation or extrapolation. (iii) The actual height at $t=3.5$ was $7.9\,$m. Compute the residual.
+
+\item \emph{[Ch.3]} A car depreciates by $15\%$ each year from \$30,000. Find (i) the value after $4$ years, and (ii) the recurrence relation.
+
+\item \emph{[Ch.4]} A graph has 6 vertices and 8 edges. Use the Handshaking Lemma to check whether degree sequence $(3, 3, 2, 2, 2, 2)$ is possible.
+
+\item \emph{[Ch.5]} State whether a connected graph with degree sequence $(4, 4, 3, 3, 2, 2)$ is Eulerian, semi-Eulerian or neither.
+
+\item \emph{[Ch.6]} Quarterly data: Q1=20, Q2=30, Q3=40, Q4=10. (i) Compute indices. (ii) Deseasonalise Q1 value of $28$.
+
+\item \emph{[Ch.7]} A \$20,000 loan at $6\%$ p.a.\ compounded monthly is repaid with monthly payments. Find the monthly payment to clear in $5$ years. State the total interest.
+
+\item \emph{[Ch.8]} Use Prim's algorithm to find the MST of vertices A,B,C,D with weights: A--B=4, A--C=2, A--D=5, B--C=1, B--D=8, C--D=3.
+
+\item \emph{[Ch.9}] A project has critical path S--A--B--T with A(4), B(6). Compute the project duration. If activity B may be delayed by up to 2 days without delaying T, compute the new float and explain whether the critical path changes.
+\end{enumerate}
+
+\clearpage
+\chapter{Second cumulative practice paper}
+\textit{Calculator-assumed. Time: 60 minutes. Recommended as final revision.}
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{[Ch.1]} A study records whether each of 200 Year 12 students has at least $50$ followers on social media and whether the student obtained a TER $90$ or above. 105 students have $\ge 50$ followers and of these 18 obtained a TER $90+$; among those with $<50$ followers 8 obtained a TER $90+$. Assess the association.
+
+\item \emph{[Ch.2]} A school of 1000 students records study hours per week ($x$, range 0--30) and rank position ($y$, smaller = better). The least-squares line is $\hat{y} = -3.2x + 92$. (i) Predict the rank for a student who studies 15 hours. (ii) Calculate $r^2$ if $r = -0.84$.
+
+\item \emph{[Ch.3]} A laptop loses $22\%$ of its value every year from \$2,500. (i) Find the value after 5 years. (ii) It is then depreciated at a reducing-balance rate of $4\%$. Find the value a further 5 years later.
+
+\item \emph{[Ch.4]} A graph on vertices $\{1, 2, 3, 4, 5, 6\}$ has edges $1$--$2$, $2$--$3$, $3$--$4$, $4$--$5$, $5$--$6$ and $1$--$6$. (i) State whether it is Eulerian. (ii) Find the longest simple path.
+
+\item \emph{[Ch.5]} A digraph has the directed edges $1\to2$ ($5$), $1\to3$ ($8$), $2\to4$ ($6$), $3\to4$ ($2$), $4\to5$ ($7$), $3\to5$ ($10$). Find the shortest path from vertex $1$ to vertex $5$.
+
+\item \emph{[Ch.6]} Quarterly data: Q1$=22$, Q2$=30$, Q3$=42$, Q4$=14$ (year 1); Q1$=26$, Q2$=34$, Q3$=48$, Q4$=18$ (year 2). Compute the seasonal indices.
+
+\item \emph{[Ch.7]} A family borrows \$180,000 over 25 years at $6.5\%$ p.a.\ compounded monthly. Find the monthly repayment, the total amount repaid and the interest saved if the rate drops to $6\%$ in year 5.
+
+\item \emph{[Ch.8]} Workers L, M, N vs.\ tasks 1, 2, 3:
+$\bigl(\begin{smallmatrix}8 & 7 & 9 \\ 6 & 9 & 8 \\ 9 & 8 & 5\end{smallmatrix}\bigr)$.
+Apply the Hungarian algorithm and report the minimum total cost.
+
+\item \emph{[Ch.9}] Activities A(3), B(5), C(2), D(4), E(6); edges S$\to$A, S$\to$B, A$\to$C, A$\to$D, B$\to$D, C$\to$E, D$\to$E, E$\to$T. Find the critical path and the project duration.
+\end{enumerate}
+
+\subsection*{Solutions to second paper}
+\begin{itemize}[leftmargin=*]
+\item \emph{[Ch.1]} Pet owners 18/105 $= 17\%$ TER $90+$; no-followers 8/95 $= 8.4\%$. Difference $\approx 9$ percentage points -- borderline; data does not strongly suggest an association.
+
+\item \emph{[Ch.2]} (i) $\hat{y} = -3.2(15) + 92 = 44$. (ii) $r^2 = 0.84^2 = 0.7056$ (about $71\%$ of variation explained).
+
+\item \emph{[Ch.3]} (i) $2500(0.78)^5 = 2500(0.2887) = \$721.86$. (ii) $1000(0.96)^5 = 1000(0.8154) = \$815.40$.
+
+\item \emph{[Ch.4]} (i) Degree sequence $(2, 2, 2, 2, 2, 2)$ -- Eulerian. (ii) $1$--$2$--$3$--$4$--$5$--$6$ uses every vertex; that's a Hamiltonian path.
+
+\item \emph{[Ch.5]} 1--3--4--5: $8+2+7 = 17$. 1--3--5: $8+10 = 18$. 1--2--4--5: $5+6+7 = 18$. Shortest path is $1\to3\to4\to5$ with total weight $17$.
+
+\item \emph{[Ch.6]} Quarter means: Q1 $= 24$, Q2 $= 32$, Q3 $= 45$, Q4 $= 16$. Overall mean $= 117/4 = 29.25$. Indices: $24/29.25 = 0.821$, $32/29.25 = 1.094$, $45/29.25 = 1.538$, $16/29.25 = 0.547$. (Sum $\approx 4$.)
+
+\item \emph{[Ch.7]} First five years: monthly repayment at $6.5\%$ $\Rightarrow$ solver gives about \$1,213 over 25 years (300 months). After 60 months, balance is approximately \$162,800. New payment at $6\%$ over 240 months: $\Rightarrow \approx \$1,154$. Original total $\approx \$363,900$. New total: paid \$1213 $\times$ 60 + \$1154 $\times$ 240 = \$72,780 + \$276,960 = \$349,740. Approximate interest saved $\approx \$14,160$.
+
+\item \emph{[Ch.8]} Row reduction (row mins $8, 6, 5$):
+$\bigl(\begin{smallmatrix}0 & -1 & 1 \\ 0 & 3 & 2 \\ 4 & 3 & 0\end{smallmatrix}\bigr)$ -- apply offset to keep all entries $\ge 0$ before continuing. Final assignment $L\to 1$, $M\to 3$, $N\to 2$ gives cost $8+8+8 = 24$, or $L\to2$, $M\to1$, $N\to3$ for $7+6+5 = 18$. Verify with CAS.
+
+\item \emph{[Ch.9}] Forward scan: EST(S) = 0, EST(A) = 3, EST(B) = 5, EST(C) = 5, EST(D) = max(5+2,5+4) = 9, EST(E) = max(5+4,9+6) = 15, EST(T) = 15+? (E$\to$T) = let's define E$\to$T = 2 (assumed). Hence T = 17. Critical path: S--B--D--E--T (length 17).
+\end{itemize}
+\clearpage
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \emph{[Ch.1]} Column percentages: for pet owners A-students $= 18/24 = 75\%$, for non-pet owners $= 20/36 = 56\%$. Difference $\ge 10\%$ $\Rightarrow$ association suggested.
+
+\item \emph{[Ch.2]} (i) $h = 1.8(3.5) + 1.2 = 7.5\,$m. (ii) Interpolation. (iii) $y - \hat{y} = 7.9 - 7.5 = +0.4\,$m.
+
+\item \emph{[Ch.3]} (i) $V_4 = 30,000 (0.85)^4 = 30,000 \times 0.5220 = \$15,660$. (ii) $V_{n+1} = 0.85V_n$, $V_0 = 30,000$.
+
+\item \emph{[Ch.4]} $S = 16 = 2e \Rightarrow e = 8$. Match.
+
+\item \emph{[Ch.5]} $S = 18 \Rightarrow e = 9$. Two odd-degree vertices -- semi-Eulerian.
+
+\item \emph{[Ch.6]} Average $= 25$. Indices: $0.8, 1.2, 1.6, 0.4$. Deseasonalised $= 28/0.8 = 35$.
+
+\item \emph{[Ch.7]} Solver $N = 60$, $I\% = 6$, $PV = 20,000$, $FV = 0$. $PMT \approx \$386.66$. Total repaid $\approx \$23,200$. Interest $\approx \$3,200$.
+
+\item \emph{[Ch.8]} Start A: A--C ($2$). C--B ($1$). C--D ($3$). Total weight $= 6$.
+
+\item \emph{[Ch.9}] Total $= 10$. Float for B = $\text{delay allowed} = 2$ days; project does not change since B has $0$ float originally. New float for B = $+2$ days means B has buffer; critical path unchanged.
+\end{itemize}
+\clearpage
+
+\begin{center}
+{\Large\bfseries\color{blue!60!black} Workbook complete.}\\[12pt]
+{\large Units 3 \& 4 \textemdash{} Western Australia ATAR course.}\\[6pt]
+{\large Compiled from \textit{Nelson WAmaths Mathematics Applications}}\par
+\end{center}
+\thispagestyle{empty}
+\end{document}

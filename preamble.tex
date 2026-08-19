@@ -1,0 +1,83 @@
+% Preamble - Year 12 ATAR Mathematics Applications Workbook
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!60!black}
+
+\newcommand{\basic}{\fcolorbox{blue}{blue!10}{\strut B\,\,}}
+\newcommand{\medum}{\fcolorbox{yellow!80!black}{yellow!20}{\strut M\,\,}}
+\newcommand{\hard}{\fcolorbox{red}{red!10}{\strut H\,\,}}
+
+\newtcolorbox{bluebox}[1][]{
+  colback=blue!3,colframe=blue!60!black,boxrule=0.5pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=6pt,yshift=-4pt},
+  boxed title style={colback=blue!70!black,size=small},
+  sharp corners, before skip=6pt, after skip=6pt, breakable
+}
+\newtcolorbox{yellowbox}[1][]{
+  colback=yellow!5,colframe=yellow!70!black,boxrule=0.5pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=6pt,yshift=-4pt},
+  boxed title style={colback=yellow!75!black,size=small},
+  sharp corners, before skip=6pt, after skip=6pt, breakable
+}
+\newtcolorbox{greenbox}[1][]{
+  colback=green!3,colframe=green!50!black,boxrule=0.5pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=6pt,yshift=-4pt},
+  boxed title style={colback=green!50!black,size=small},
+  sharp corners, before skip=6pt, after skip=6pt, breakable
+}
+\newtcolorbox{redbox}[1][]{
+  colback=red!3,colframe=red!70!black,boxrule=0.5pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=6pt,yshift=-4pt},
+  boxed title style={colback=red!70!black,size=small},
+  sharp corners, before skip=6pt, after skip=6pt, breakable
+}
+\newtcolorbox{keybox}[1][]{
+  colback=purple!3,colframe=purple!60!black,boxrule=0.5pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=6pt,yshift=-4pt},
+  boxed title style={colback=purple!60!black,size=small},
+  sharp corners, before skip=6pt, after skip=6pt, breakable
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{blue!70!black}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{blue!60!black}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{blue!50!black}}
+  {\thesubsection}{1em}{}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Year 12 ATAR Mathematics Applications}}
+\fancyhead[R]{\small\thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Chapter-level practice boxes
+\newcommand{\practice}[2]{\par\medskip\noindent\textbf{\large #1}\par
+\begin{description}[leftmargin=2.4cm,style=nextline]#2\end{description}\par}

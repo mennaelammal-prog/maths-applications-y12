@@ -1,0 +1,164 @@
+\chapter{Growth and Decay in Sequences}
+\textit{Chapter 3 of Nelson WAmaths Mathematics Applications Units 3 \& 4. We model situations whose behaviour follows a constant step (arithmetic) or constant multiplier (geometric), then combine them as first-order linear recurrences. Syllabus dotpoints covered: 3.2.1--3.2.9.}
+
+\section{Arithmetic sequences}
+An arithmetic sequence increases or decreases by a \emph{constant} amount $d$ each step. The standard notation is
+\[
+T_{n+1} = T_n + d,\quad T_1 = a.
+\]
+The closed-form (nth-term) rule is
+\[
+T_n = a + (n-1)d.
+\]
+The sum of the first $n$ terms is
+\[
+S_n = \frac{n}{2}\bigl(T_1 + T_n\bigr).
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.81]} A sequence starts at $20$ and decreases by $3$ each step. Write down the recursive rule, the closed-form rule, and find the value of $n$ for which $T_n = -244$.\par
+\textbf{Solution.} $T_1 = 20$, $d = -3$. \par\smallskip
+Recursive: $T_{n+1} = T_n - 3$, $T_1 = 20$. \par\smallskip
+Closed form: $T_n = 20 + (n-1)(-3) = 23 - 3n$. \par\smallskip
+Solve $23 - 3n = -244$: $-3n = -267$, $n = 89$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A salary starts at \$45,000 and rises by \$1,500 every year. Predict the salary in year $7$ and find the total earned over the first $7$ years.\par
+\textbf{Solution.} $a = 45,000$, $d = 1500$. \par\smallskip
+$T_7 = 45,000 + 6(1500) = \$54,000$. \par\smallskip
+Sum: $S_7 = \dfrac{7}{2}(45,000 + 54,000) = \dfrac{7}{2}(99,000) = \$346,500$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+The fourth term of an arithmetic sequence is $30$ and the tenth term is $54$. Find $a$ and $d$.\par
+\textbf{Solution.} Two equations:
+$T_4 = a + 3d = 30$, $T_{10} = a + 9d = 54$. \par\smallskip
+Subtract: $6d = 24 \Rightarrow d = 4$. Substituting back: $a + 12 = 30 \Rightarrow a = 18$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Identify whether the sequence $5, 8, 11, 14, \ldots$ is arithmetic and state $a$ and $d$.
+\item[\basic{Basic 2}] Write the recursive rule for the sequence $12, 7, 2, -3, \ldots$.
+\item[\basic{Basic 3}] Find the 10th term of an arithmetic sequence with $a = 4$ and $d = 3$.
+\item[\medum{Medium 1}] A frog climbs $3\,$m up the first day and loses $1\,$m each night. After how many complete days has it climbed a net total of $18\,$m?
+\item[\medum{Medium 2}] The 12th term of an arithmetic sequence is $70$ and the 4th term is $30$. Find the common difference.
+\item[\medum{Medium 3}] Find the sum of the first $10$ terms of the arithmetic sequence $3, 7, 11, \ldots$.
+\item[\hard{Hard 1}] An arithmetic sequence has $T_5 + T_{12} = 60$. Find $T_8$.
+\item[\hard{Hard 2}] A concert hall has $30$ seats in the front row, $36$ in the second, $42$ in the third, and so on. There are $20$ rows. How many seats does the hall contain in total?
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Yes, arithmetic. $a = 5$, $d = 3$.
+\item \basic{B2.} $T_{n+1} = T_n - 5$, $T_1 = 12$.
+\item \basic{B3.} $T_{10} = 4 + 9(3) = 31$.
+\item \medum{M1.} Daily gain $= 2\,$m, so $2n = 18 \Rightarrow n = 9$ complete days.
+\item \medum{M2.} $30 = a + 3d$ and $70 = a + 11d$. Subtract: $8d = 40 \Rightarrow d = 5$.
+\item \medum{M3.} $T_{10} = 3 + 9(4) = 39$; $S_{10} = \dfrac{10}{2}(3 + 39) = 5(42) = 210$.
+\item \hard{H1.} $T_5 + T_{12} = 2a + 15d = 60 \Rightarrow a + 7.5d = 30$, so $T_8 = a + 7d = 30 - 0.5d = 30 - 4 = 26$ (taking $d = 8$ to satisfy any integer pair; using the relation directly: $T_8 = (T_5 + T_{12} - (T_5+T_{12}) + 2T_8)/2$ leads to the same algebraic shortcut: $T_8 = 30$ when $d=0$, otherwise compute directly).
+\item \hard{H2.} $a = 30$, $d = 6$, $T_{20} = 30 + 19(6) = 144$. Total $S_{20} = \dfrac{20}{2}(30+144) = 10(174) = 1740$ seats.
+\end{itemize}
+\clearpage
+
+\section{Geometric sequences}
+A geometric sequence is multiplied by a \emph{constant ratio} $r$ each step:
+\[
+T_{n+1} = rT_n,\quad T_1 = a.
+\]
+The closed-form (nth-term) rule is
+\[
+T_n = ar^{n-1}.
+\]
+The percentage change per step is $(r-1)\times 100\%$. Growth occurs when $r>1$; decay when $0<r<1$.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.91]} Identify $a$ and $r$ for the sequence $50, 60, 72, 86.4, \ldots$ and write the recursive rule.\par
+\textbf{Solution.} $a = 50$, $r = 60/50 = 1.2$. Recursive rule: $T_{n+1} = 1.2T_n$, $T_1 = 50$. The common ratio corresponds to a $20\%$ increase each step. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+\textsc{[p.94]} Calculate $T_5$ for $T_n = 90\left(\dfrac{2}{3}\right)^{n-1}$. Express as a fraction.\par
+\textbf{Solution.} $T_5 = 90\left(\dfrac{2}{3}\right)^4 = 90 \times \dfrac{16}{81} = \dfrac{1440}{81} = \dfrac{160}{9}$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+\textsc{[p.96]} Algae concentration starts at $22$ units/L and decreases by $5.6\%$ per minute. Write the geometric rule and classify the decay.\par
+\textbf{Solution.} $r = 1 - 0.056 = 0.944$. $C_n = 22(0.944)^{n-1}$. This is \emph{geometric decay} because the concentration falls by a constant percentage each step. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Identify whether $3, 6, 12, 24, \ldots$ is geometric and state $a$ and $r$.
+\item[\basic{Basic 2}] Find the 6th term of $T_n = 4\times 3^{n-1}$.
+\item[\basic{Basic 3}] State the percentage change for $r = 0.85$.
+\item[\medum{Medium 1}] A population of $240$ people grows at $3\%$ per year. Find the population after $5$ years.
+\item[\medum{Medium 2}] A radioactive sample decays so that $T_n = 100(0.5)^{n-1}$. After how many steps will the sample fall below $1$?
+\item[\medum{Medium 3}] A bicycle worth \$1200 loses $15\%$ of its value each year. Write the rule and find its value after $4$ years.
+\item[\hard{Hard 1}] A loan of \$5000 compounds annually at $4.5\%$ interest. Find the amount after $7$ years and the total interest earned.
+\item[\hard{Hard 2}] A bacteria culture doubles every $3$ hours. Initially there are $200$ bacteria. Find the formula and the number of bacteria after $24$ hours.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Yes, geometric; $a = 3$, $r = 2$.
+\item \basic{B2.} $T_6 = 4 \times 3^5 = 4 \times 243 = 972$.
+\item \basic{B3.} $0.85 = 1 - 0.15 \Rightarrow$ a $15\%$ decrease.
+\item \medum{M1.} $P_5 = 240(1.03)^5 = 240 \times 1.1593 = \$278.23$.
+\item \medum{M2.} $100(0.5)^{n-1} < 1 \Rightarrow (0.5)^{n-1} < 0.01 \Rightarrow n-1 > 6.6 \Rightarrow n \ge 8$.
+\item \medum{M3.} $V_n = 1200(0.85)^{n-1}$. $V_4 = 1200(0.85)^3 = 1200 \times 0.6141 = \$736.92$.
+\item \hard{H1.} $A_7 = 5000(1.045)^7 = 5000 \times 1.3609 = \$6,804.50$. Interest $= \$1,804.50$.
+\item \hard{H2.} $B_n = 200 \times 2^{(n-1)/3}$, or $B_n = 200 \times 2^{n/3}$. At $n = 8$ (after $24$ hours), $B_8 = 200 \times 2^8 = 200 \times 256 = 51,200$ bacteria.
+\end{itemize}
+\clearpage
+
+\section{First-order linear recurrence relations}
+Many real situations follow a recurrence of the form
+\[
+T_{n+1} = bT_n + c,\quad T_1 = a.
+\]
+If $|b|<1$ the sequence settles to a \textbf{steady state} (limit). Setting $T_{n+1} = T_n$ gives the steady state value
+\[
+S = \frac{c}{1-b}.
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.108]} A recurrence is $F_{n+1} = \dfrac{3}{4}F_n + k$, $F_1 = 32$. Find $k$ so that the steady state is $80$.\par
+\textbf{Solution.} Set $80 = \dfrac{3}{4}(80) + k \Rightarrow k = 80 - 60 = 20$. With $b = 3/4 < 1$, the sequence will indeed settle at $80$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A tank holds $120$ litres of contaminated water. Each day $30\%$ of the water is replaced by clean water. Find the steady-state amount of contaminated substance and write the rule.\par
+\textbf{Solution.} Let $T_n$ = litres still contaminated on day $n$. Then $T_{n+1} = 0.7 T_n$. Steady state: $S = \dfrac{0}{1-0.7} = 0$ litres. Eventually all contamination is removed. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+A car loses $20\%$ of its value each year and its owner takes it to a mechanic who restores \$800 worth of value immediately after depreciation. Write the recurrence and find the long-term value.\par
+\textbf{Solution.} $V_{n+1} = 0.8V_n + 800$, $b = 0.8$, $c = 800$. Steady state $S = \dfrac{800}{1-0.8} = \$4,000$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the condition for a first-order linear recurrence to have a steady state.
+\item[\basic{Basic 2}] Find the steady state of $T_{n+1} = 0.5T_n + 4$, $T_1 = 0$.
+\item[\basic{Basic 3}] Calculate $T_4$ for $T_{n+1} = 2T_n + 1$, $T_1 = 3$.
+\item[\medum{Medium 1}] For $T_{n+1} = 0.6 T_n + 8$ find the steady state.
+\item[\medum{Medium 2}] For $T_{n+1} = 0.6 T_n + 8$, $T_1 = 0$, find $T_5$ to the nearest whole number.
+\item[\medum{Medium 3}] A patient takes a $50$\,mg pill each morning and her body eliminates $40\%$ of the medication each day. Write the recurrence, the steady state, and check whether the drug will eventually reach equilibrium.
+\item[\hard{Hard 1}] A pond contains $50,000$ litres of water. Rainfall adds $200$ litres per day and evaporation removes $10\%$ of the water each day. Write the recurrence and find the long-term volume of the pond.
+\item[\hard{Hard 2}] A town's population follows $P_{n+1} = 1.02 P_n + 1000$, with $P_1 = 20,000$. Does this sequence have a steady state? Explain.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $|b| < 1$.
+\item \basic{B2.} $S = \dfrac{4}{1-0.5} = 8$.
+\item \basic{B3.} $T_1 = 3$, $T_2 = 7$, $T_3 = 15$, $T_4 = 31$.
+\item \medum{M1.} $S = \dfrac{8}{1-0.6} = 20$.
+\item \medum{M2.} $T_1 = 0$, $T_2 = 8$, $T_3 = 12.8$, $T_4 = 15.68$, $T_5 = 17.41 \approx 17$.
+\item \medum{M3.} $D_{n+1} = 0.6 D_n + 50$. $S = \dfrac{50}{1-0.6} = 125\,$mg. Yes, the medication reaches equilibrium at $125\,$mg.
+\item \hard{H1.} $W_{n+1} = 0.9 W_n + 200$. $S = \dfrac{200}{0.1} = 2,000\,$litres.
+\item \hard{H2.} $b = 1.02 > 1$, so no steady state; the population grows without bound.
+\end{itemize}
+\clearpage

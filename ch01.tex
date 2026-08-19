@@ -1,0 +1,242 @@
+\chapter{Bivariate Data Introduction}
+\textit{Chapter 1 of Nelson WAmaths Mathematics Applications Units 3 \& 4. Foundation skill: Year 11 bivariate analysis. We now look at pairs of variables measured on the same subject. Syllabus dotpoints covered: 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.1.6, 3.1.7, 3.1.8, 3.1.17, 3.1.18, 3.1.19.}
+
+\section{Explanatory and response variables}
+Every time we look at two variables we ask \emph{which one is doing the explaining and which one is being explained}. The \textbf{explanatory variable} ($x$) is the one used to predict, affect, influence or explain changes in the \textbf{response variable} ($y$). (Syllabus 3.1.8.)
+
+\subsection*{Step-by-step method}
+\begin{enumerate}[leftmargin=*]
+\item Read the research question. The explanatory variable is the one that is being used to \emph{predict} (look for command words such as \textit{predict, affects, influences, depends on, causes}).
+\item If the two seem equal, look for a one-way logical relationship (age \emph{affects} reaction time, but reaction time doesn't affect age).
+\item On a scatterplot, the explanatory variable is on the \textbf{horizontal axis} ($x$-axis) and the response is on the \textbf{vertical axis} ($y$-axis).
+\end{enumerate}
+
+\begin{bluebox}[Worked Example 1]
+A hospital records the \emph{height} of every child at their annual check-up and their \emph{reaction time on a computer test}. Which is the explanatory variable?\par
+\textbf{Solution.} Height is not changed by reaction time, but a child's height may influence how quickly their nervous system responds. So \textbf{height} is the explanatory variable and \textbf{reaction time} is the response variable. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A marketing analyst studies whether the \emph{number of social media advertisements} shown to a teenager in a week can be used to predict the \emph{number of unhealthy snacks consumed} the same week. Which is explanatory?\par
+\textbf{Solution.} We are \emph{using} the number of ads to \emph{predict} the response. Therefore \textbf{ads shown} is explanatory and \textbf{number of snacks} is the response. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+The textbook (p.4) gives the example: \emph{``Does the species of tree in a park predict the type of birds seen?''} Identify both variables and classify each.\par
+\textbf{Solution.} Species of tree is the explanatory variable (it is being used to predict), type of bird is the response variable. \textbf{Both are categorical.} \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Identify the explanatory and response variable: \emph{``Does the amount of caffeine consumed in 24 hours explain the number of hours slept?''}
+\item[\basic{Basic 2}] For the dataset \emph{``age of car vs.\ selling price''}, which variable should go on the $x$-axis?
+\item[\basic{Basic 3}] State whether the explanatory variable in ``Crowd size vs.\ AFL ladder position'' is the crowd size or the AFL ladder position.
+\item[\medum{Medium 1}] A researcher measures \emph{temperature of a liquid} and \emph{volume of the liquid} once per minute for 10 minutes while the liquid cools. Identify the explanatory variable.
+\item[\medum{Medium 2}] In ``Age vs.\ time spent sleeping'', identify each variable. Justify which is the response.
+\item[\medum{Medium 3}] In the question ``Does the cost of avocados predict the season?'' identify which variable is the explanatory one and which type each variable is.
+\item[\hard{Hard 1}] A study measures \emph{attendance rate at university} and \emph{attainment score}. The researchers suspect that high achievers attend more. Which is the explanatory variable if causation runs that way, and which if the question were reversed? Comment on the language used in the report.
+\item[\hard{Hard 2}] For ``Alcohol consumption vs.\ depression levels'', which is the explanatory variable? Rewrite the question so that it becomes a different explanatory-response pair.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Caffeine consumed is explanatory; hours slept is the response.
+\item \basic{B2.} Age of car (the predictor goes on the $x$-axis).
+\item \basic{B3.} AFL ladder position is being used to predict crowd size, so ladder position is the explanatory variable.
+\item \medum{M1.} Volume is the explanatory variable (the cooling causes the liquid to contract); temperature is the response.
+\item \medum{M2.} Age is being used to predict hours slept, so age is explanatory; hours slept is the response.
+\item \medum{M3.} Season is the explanatory variable (the predictor); avocado cost is the response. \emph{Season} is categorical, \emph{cost} is numerical.
+\item \hard{H1.} \emph{High achievers cause greater attendance:} attendance is the explanatory variable; attainment is the response. \emph{If attainment causes attendance:} attainment is explanatory, attendance is the response. Both research designs are valid; the wording determines the direction of prediction.
+\item \hard{H2.} Alcohol consumption is being used to predict depression levels, so it is the explanatory variable. To reverse the pair, ask: ``Does the level of depression explain the alcohol consumption?'' Then depression becomes explanatory.
+\end{itemize}
+\clearpage
+
+\section{Associations between two categorical variables}
+Two variables are \textbf{categorical} when each observation is a label rather than a number. To see whether the response categories behave differently across the explanatory categories we use a \textbf{two-way frequency table} then convert it into \textbf{column percentages} (\textit{\% of each explanatory column} -- these add up to 100\%). A difference of \emph{approximately 10 percentage points or more} generally suggests the presence of an association. (Syllabus 3.1.2--3.1.4.)
+
+\subsection*{Step-by-step method}
+\begin{enumerate}[leftmargin=*]
+\item Construct the two-way frequency table with the explanatory variable across the columns.
+\item Convert each cell to a column percentage using $\text{percentage} = \dfrac{\text{cell count}}{\text{column total}} \times 100\%$.
+\item Compare corresponding response percentages between columns.
+\item If the difference between any pair is roughly 10 percentage points or more, the data \emph{suggests} an association.
+\end{enumerate}
+
+\begin{bluebox}[Worked Example 1 --- Reading a divided column graph]
+The textbook (p.11) gives the following data on chocolate preference:
+\begin{center}\begin{tabular}{lcc}\toprule
+Preference & Male (\%) & Female (\%) \\ \midrule
+Chocolate & 30 & 60 \\
+Plain & 70 & 40 \\ \bottomrule\end{tabular}\end{center}
+\medskip
+\textit{Step 1:} Look at each column -- does the percentage of chocolate differ between male and female columns?\\
+\textit{Step 2:} Female chocolate $=60\%$, male chocolate $=30\%$, a \textbf{30 percentage point} difference.\\
+\textit{Step 3:} Report the finding using tentative language -- ``the data \emph{suggests} an association between gender and chocolate preference''. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2 --- Building the percentages]
+50 men and 50 women were asked whether they preferred summer or winter. 35 men and 40 women said summer.\par
+\textbf{Solution.}
+\begin{center}\begin{tabular}{lcc}\toprule
+Season & Men & Women \\ \midrule
+Summer & 35 & 40 \\
+Winter & 15 & 10 \\
+Total & 50 & 50 \\ \midrule
+\% Summer & 70\% & 80\% \\ \bottomrule\end{tabular}\end{center}
+Difference is 10 percentage points $\Rightarrow$ borderline association. Using the textbook's 10\% rule of thumb the data \emph{suggests} an association between gender and season preference. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3 --- House size and water usage]
+\textsc{[based on p.9]} 250 houses are classified by size and water usage. Large houses have 71\% high water usage; small houses have 29\% high water usage.
+\begin{center}\begin{tabular}{lccc}\toprule
+Size & Low (\%) & Medium (\%) & High (\%) \\ \midrule
+Small & 29 & 42 & 29 \\
+Standard & 10 & 54 & 36 \\
+Large & 12 & 17 & 71 \\ \bottomrule\end{tabular}\end{center}
+\textbf{Solution.} Compare the High column: 29\% (Small), 36\% (Standard), 71\% (Large). The Large to Small difference is 42 percentage points -- strong evidence of an association; \emph{the data suggests house size is associated with water usage}. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Identify the explanatory and response variable in this table:
+\begin{center}\begin{tabular}{lcc}\toprule
+ & Has pet & No pet \\ \midrule
+Allergy & 8 & 12 \\
+No allergy & 32 & 48 \\ \bottomrule\end{tabular}\end{center}
+\item[\basic{Basic 2}] What percentage of pet owners have an allergy?
+\item[\basic{Basic 3}] A divided column graph shows 25\% of males and 11\% of females prefer red cars. State the difference.
+\item[\medum{Medium 1}] A school records the year level and whether each student walks to school. Explain what makes this a categorical-association problem.
+\item[\medum{Medium 2}] Convert the table in Basic 1 to column percentages. Decide whether the data suggests an association.
+\item[\medum{Medium 3}] In a survey of 35 women, 20 preferred chocolate biscuits. In the same survey, 25 men preferred biscuits without chocolate (6 of 25 men preferred chocolate). Convert to column percentages and state your conclusion.
+\item[\hard{Hard 1}] A clinic asks whether the colour of a tablet influences whether patients take it. 200 white-tablet patients had a 30\% skip rate, 200 blue-tablet patients had a 40\% skip rate. Is there evidence of an association? Justify using percentages and write a careful conclusion.
+\item[\hard{Hard 2}] A divided column graph shows gender by car colour with percentages: White (male 30\%, female 35\%), Grey (male 20\%, female 22\%), Red (male 25\%, female 11\%), Blue (male 20\%, female 34\%). Identify two differences greater than 10 percentage points and explain why the data suggests an association.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Explanatory = Has pet / No pet. Response = Allergy / No allergy.
+\item \basic{B2.} $\dfrac{8}{40}=20\%$.
+\item \basic{B3.} $25-11=14$ percentage points.
+\item \medum{M1.} Both variables are categorical (year level and walking/not walking). The question asks whether the response (walking/not walking) differs among the explanatory categories (year levels).
+\item \medum{M2.} Allergy among pet owners $=\dfrac{8}{40}=20\%$; among non-pet owners $=\dfrac{12}{60}=20\%$. No difference $\Rightarrow$ no evidence of association.
+\item \medum{M3.}
+\begin{center}\begin{tabular}{lcc}\toprule
+Preference & Women (\%) & Men (\%) \\ \midrule
+Chocolate & 20/35 $=57.1$ & 6/25 $=24.0$ \\
+Plain & 15/35 $=42.9$ & 19/25 $=76.0$ \\ \bottomrule\end{tabular}\end{center}
+Difference of 33 percentage points in chocolate preference. Data \emph{suggests} an association between gender and biscuit preference.
+\item \hard{H1.} Skip rate: White 30\%, Blue 40\%. Difference: 10 percentage points. Using the 10\% rule the data \emph{suggests} an association; the colour of the tablet appears to influence adherence.
+\item \hard{H2.} (i) Red: 14 percentage points higher among males than females. (ii) Blue: 14 percentage points higher among females than males. The data suggests an association between gender and colour preference, particularly for red and blue vehicles.
+\end{itemize}
+\clearpage
+
+\section{Associations between two numerical variables}
+We use a \textbf{scatterplot} with the explanatory variable on the horizontal axis. The association is described using three features. (Syllabus 3.1.5--3.1.7.)
+
+\begin{keybox}[Three-feature description]
+The phrase \textbf{(Direction, Form, Strength)}. For example, \emph{``positive, linear, strong''}.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Direction}: positive (rises left to right), negative (falls) or none.
+\item \textbf{Form}: linear, non-linear (curved) or no association.
+\item \textbf{Strength}: strong, moderate or weak.
+\end{itemize}
+The \textbf{correlation coefficient} $r$ quantifies the strength of a \emph{linear} association: $r\in[-1,1]$.\\
+\begin{tabular}{ll}
+$0.75\le |r|\le 1$ & strong \\
+$0.50\le |r|<0.75$ & moderate \\
+$0.25\le |r|<0.50$ & weak \\
+$|r|<0.25$ & no linear association
+\end{tabular}
+\end{keybox}
+
+\begin{bluebox}[Worked Example 1]
+A scatterplot of \emph{height} ($x$) vs.\ \emph{weight} ($y$) shows points that rise from left to right, follow a roughly straight-line pattern, and cluster tightly together.\par
+\textbf{Description:} \emph{Strong, positive, linear association between height and weight.} \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A plot of \emph{Years since fertilised} ($x$) vs.\ \emph{Tree height} ($y$) shows an early rapid rise that slows to a plateau.\par
+\textbf{Description:} \emph{Positive, non-linear, moderate association -- the data rise steeply at first and then level off.} \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+A scatterplot of \emph{weight} ($x$) vs.\ \emph{height} ($y$) gives $r=0.92$. Classify the strength and direction.\par
+\textbf{Description.} $r=0.92$ is a strong, positive correlation. We expect the association to be approximately linear.\qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Describe the three features of the scatterplot: points slope downward, follow a straight line, are moderately spread.
+\item[\basic{Basic 2}] State the direction of the association if the points slope upwards.
+\item[\basic{Basic 3}] State the meaning of $r=-0.85$.
+\item[\medum{Medium 1}] A researcher plots study hours vs.\ exam score. Describe the expected association and explain why.
+\item[\medum{Medium 2}] A scatterplot looks like an oval cloud with no clear trend. Write the full three-feature description.
+\item[\medum{Medium 3}] Given $r=0.48$, classify the strength and direction. Is the linearity assumption reasonable?
+\item[\hard{Hard 1}] A scatterplot of adult age vs.\ reaction time shows points that slope down and are tightly clustered. Describe the association and give one practical explanation.
+\item[\hard{Hard 2}] A scatterplot of eggs laid per year vs.\ age of hen shows points sloping down loosely. State the three-feature description and write a one-sentence interpretation.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Negative, linear, moderate.
+\item \basic{B2.} Positive.
+\item \basic{B3.} Strong negative correlation.
+\item \medum{M1.} Generally positive -- more study time $\Rightarrow$ higher exam scores. Expected to be moderate and approximately linear (with some scatter because other factors also affect scores).
+\item \medum{M2.} \emph{No association; random scatter; weak / no linear pattern.}
+\item \medum{M3.} $r=0.48$ is moderate, positive. Linearity is reasonable but the strength is moderate, so the linear model will have noticeable scatter.
+\item \hard{H1.} Negative, linear, strong. Reaction times slow down with age because nerve conduction velocity decreases as people get older.
+\item \hard{H2.} Negative, linear, moderate. The number of eggs laid each year decreases as the hen ages; the downward trend is clear but the points are not tightly clustered.
+\end{itemize}
+\clearpage
+
+\section{Correlation and causation}
+The correlation coefficient measures only how closely two variables follow a straight line. Correlation $\neq$ causation. (Syllabus 3.1.17, 3.1.18.)
+
+\begin{yellowbox}[Why a strong correlation may not be causal]
+A strong correlation can arise from:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Causation} -- $x$ causes a change in $y$.
+\item \textbf{Common response} -- a \emph{lurking variable} $z$ affects both $x$ and $y$.
+\item \textbf{Confounding} -- several variables interact and we cannot disentangle them.
+\item \textbf{Coincidence} -- especially with small data sets.
+\end{enumerate}
+\end{yellowbox}
+
+\begin{bluebox}[Worked Example 1]
+A study finds $r=0.92$ between ice-cream sales and sunburn cases at a beach. Does ice-cream cause sunburn?\par
+\textbf{Solution.} No. The lurking variable is \emph{outdoor temperature}; hotter days lead to both higher ice-cream sales and more sunburn. This is a \textbf{common response} situation. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+The number of doctors in town and the general death rate are highly correlated. What does this mean?\par
+\textbf{Solution.} The correlation is positive only because larger towns happen to have both more doctors and more deaths. \emph{Population} is the lurking variable, not a cause of doctors. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State whether $r=-0.85$ indicates strong or weak correlation and the direction.
+\item[\basic{Basic 2}] State the range of possible values for $r$.
+\item[\basic{Basic 3}] List three assumptions you must make before using $r$ to compare two variables.
+\item[\medum{Medium 1}] A study finds $r=0.95$ between coffee consumption and productivity.
+\begin{enumerate}[label=(\alph*),leftmargin=2cm,itemsep=0pt]
+\item Does this prove coffee causes productivity gains? Explain.
+\item Suggest a plausible lurking variable.
+\end{enumerate}
+\item[\medum{Medium 2}] Sketch a scatterplot that would have $r\approx0$. Describe it briefly.
+\item[\medum{Medium 3}] State whether each situation shows \emph{causation}, \emph{common response}, \emph{confounding} or \emph{coincidence}: (i) Sales of heaters correlate with cases of flu in winter; (ii) Sales of sunglasses correlate with sales of air-conditioners; (iii) Among 8 students the strongest study habit correlates with the highest exam mark.
+\item[\hard{Hard 1}] A survey of 200 Year 12 students finds a strong positive correlation between playing a musical instrument and ATAR score. Discuss whether there is evidence of causation. Mention at least three alternative explanations.
+\item[\hard{Hard 2}] A study finds a strong positive correlation between countries that eat more chocolate and countries that win more Nobel prizes. State one likely lurking variable and identify whether the explanation is \emph{common response}, \emph{confounding} or \emph{coincidence}.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Strong, negative.
+\item \basic{B2.} $-1\le r\le 1$.
+\item \basic{B3.} Numerical variables; approximately linear relationship; no outliers; sufficient sample size.
+\item \medum{M1a.} No -- correlation does not imply causation. \medum{M1b.} Hours of sleep, motivation or socio-economic status are plausible lurking variables.
+\item \medum{M2.} Random cloud with no pattern.
+\item \medum{M3.} (i) Common response -- both driven by cold weather. (ii) Common response -- both driven by hot weather. (iii) Confounding or coincidence -- with only 8 students the relationship could easily be coincidence.
+\item \hard{H1.} Confounding variables: family income, parental education, dedicated study time. Reverse causation: high scorers may be more likely to take private music lessons. The sample ($n=200$) may amplify coincidence. Without a controlled experiment the relationship is correlational only.
+\item \hard{H2.} Likely lurking variable: gross national income (wealth). The correlation is most likely a \textbf{common response} situation where wealthy countries can afford both more chocolate and strong research; it could also be \emph{confounding} because multiple socio-economic factors interact.
+\end{itemize}
+\clearpage

@@ -1,0 +1,70 @@
+\chapter{Chapter 2 -- Bivariate Data Analysis (Solutions)}
+\textit{31 solutions.}
+\bigskip
+
+\section*{2.1 The least-squares line}
+\begin{solbox}[Solution 2.1 \basic{B1}] Slope $a=-3890$, intercept $b=\$40{,}000$.\end{solbox}
+
+\begin{solbox}[Solution 2.1 \basic{B2}] $a=5$, $b=90$.\end{solbox}
+
+\begin{solbox}[Solution 2.1 \basic{B3}] For each unit increase in $x$, $y$ increases by $0.19$. (The slope of $y=0.19x-11$ is $0.19$.)\end{solbox}
+
+\begin{solbox}[Solution 2.1 \medum{M1}] $\hat{y}=5(12)+90=150$.\end{solbox}
+
+\begin{solbox}[Solution 2.1 \medum{M2}] $\hat{y}=-125(4)+2212=-500+2212=1712$.\end{solbox}
+
+\begin{solbox}[Solution 2.1 \medum{M3}] Score $=4.3(6)+32=25.8+32=57.8$.\end{solbox}
+
+\begin{solbox}[Solution 2.1 \hard{H1}] $\hat{y}=-32(11)+2400=2048$.\par Residual $=y-\hat{y}=2120-2048=+72$. Positive residual means the actual value is \emph{above} the line by 72 units.\end{solbox}
+
+\begin{solbox}[Solution 2.1 \hard{H2}] Age is the explanatory variable; reaction time is the response. The slope $a=4.2$ means reaction time rises by $4.2\,\text{ms}$ per extra year of age. The intercept $b=180\,\text{ms}$ represents the reaction time at age zero (extrapolated; outside the data range of 20--60 so the value is theoretical). For a $30$-year-old: $\text{RT}=4.2(30)+180=126+180=306\,\text{ms}$.\end{solbox}
+
+\section*{2.2 The coefficient of determination}
+\begin{solbox}[Solution 2.2 \basic{B1}] $r^{2}$ -- the \emph{coefficient of determination} equals the correlation coefficient squared.\end{solbox}
+
+\begin{solbox}[Solution 2.2 \basic{B2}] $r^{2}=(0.9)^{2}=0.81$.\end{solbox}
+
+\begin{solbox}[Solution 2.2 \basic{B3}] $r^{2}\geq 0.70$ (equivalently $|r|\geq 0.84$) is generally regarded as a high strength of linear association.\end{solbox}
+
+\begin{solbox}[Solution 2.2 \medum{M1}] $r^{2}=(-0.7)^{2}=0.49$. This means 49\% of the variation in $y$ is explained by the linear model in $x$; the other 51\% is due to other factors or randomness.\end{solbox}
+
+\begin{solbox}[Solution 2.2 \medum{M2}] $1-0.85=0.15$, so 15\% of the variation in $y$ is \emph{not} explained by $x$.\end{solbox}
+
+\begin{solbox}[Solution 2.2 \medum{M3}] $r^{2}$ is the same in all three cases: $(-0.85)^{2}=0.85^{2}=0.7225$. Direction does not affect $r^{2}$.\end{solbox}
+
+\begin{solbox}[Solution 2.2 \hard{H1}] $r^{2}=(-0.66)^{2}=0.4356$. About 44\% of the variation in body density is explained by age; 56\% is explained by other factors such as diet, exercise habits, fat percentage and bone density. The model's strength is therefore only moderate.\end{solbox}
+
+\begin{solbox}[Solution 2.2 \hard{H2}] $r=0$ means the data show no straight-line trend; the linear model is unable to explain any of the variation in $y$ using $x$. A scatterplot might still have a curved or non-linear pattern, in which case $r^{2}=0$ but $r^{2}$ would be replaced by an appropriate non-linear measure.\end{solbox}
+
+\section*{2.3 Making predictions}
+\begin{solbox}[Solution 2.3 \basic{B1}] \emph{Interpolation} = predicting a value inside the data range. \emph{Extrapolation} = predicting outside the range.\end{solbox}
+
+\begin{solbox}[Solution 2.3 \basic{B2}] $\hat{y}=0.272(170)+1.94=46.24+1.94=48.18\,\text{cm}$. Height 170 cm lies inside 150--190 cm: \emph{interpolation}.\end{solbox}
+
+\begin{solbox}[Solution 2.3 \basic{B3}] Year 10 lies inside the data range 7--12: \emph{interpolation}.\end{solbox}
+
+\begin{solbox}[Solution 2.3 \medum{M1}] $\text{RT}=4.2(40)+180=168+180=348\,\text{ms}$. 40 is inside the data range 20--60: \emph{interpolation}.\end{solbox}
+
+\begin{solbox}[Solution 2.3 \medum{M2}] $\hat{y}=-3890(20)+40{,}000=-\$37{,}800$. Age 20 is outside the data range 0--10: \emph{extrapolation}. The result is unreliable -- a negative price is impossible, so the linear pattern no longer holds beyond the original range.\end{solbox}
+
+\begin{solbox}[Solution 2.3 \hard{H1}] Maximum age in range: $10$. $\hat{y}=-3890(10)+40{,}000=-\$38{,}900+40{,}000=\$1{,}100$. Minimum age in range: $0$. $\hat{y}=-3890(0)+40{,}000=\$40{,}000$. Both are interpolation; the values are reliable because the cars lie inside the studied range.\end{solbox}
+
+\begin{solbox}[Solution 2.3 \hard{H2}] $\text{max}=0.85(18)+6.2=15.3+6.2=21.5^\circ\text{C}$. The minimum of $18^\circ\text{C}$ is inside the 2019 data range, so this is \emph{interpolation} and is reliable.\end{solbox}
+
+\section*{2.4 Residual analysis}
+\begin{solbox}[Solution 2.4 \basic{B1}] Residual $=y-\hat{y}$.\end{solbox}
+
+\begin{solbox}[Solution 2.4 \basic{B2}] $12-15=-3$.\end{solbox}
+
+\begin{solbox}[Solution 2.4 \basic{B3}] A positive residual means the actual value lies \emph{above} the predicted line, so the model under-predicted this observation.\end{solbox}
+
+\begin{solbox}[Solution 2.4 \medum{M1}] $\hat{y}=2(2)+1=5$. Residual $=7-5=+2$. The point lies \emph{above} the line.\end{solbox}
+
+\begin{solbox}[Solution 2.4 \medum{M2}] A curved, non-linear pattern in the residuals means the linear model is missing the underlying structure of the data -- a curved regression model should be fitted instead.\end{solbox}
+
+\begin{solbox}[Solution 2.4 \medum{M3}] Random scatter around the horizontal axis means no systematic pattern is left over; the linear model is appropriate.\end{solbox}
+
+\begin{solbox}[Solution 2.4 \hard{H1}] $\hat{y}=5(10)+90=140\,\text{cm}$. Residual $=135-140=-5\,\text{cm}$. This child is $5\,\text{cm}$ shorter than the line predicts.\end{solbox}
+
+\begin{solbox}[Solution 2.4 \hard{H2}] Residual $=410-369=+41\,\text{ms}$. This 45-year-old reacted 41 ms more slowly than the average for that age -- a positive residual indicating a slower-than-predicted reaction.\end{solbox}
+\clearpage

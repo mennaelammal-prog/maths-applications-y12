@@ -1,0 +1,64 @@
+\chapter{Chapter 3 -- Growth and Decay in Sequences (Solutions)}
+\textit{24 solutions. Note: every answer is rounded only for display; full intermediate work is shown. WA ATAR convention rounds monetary values to the cent and population/term values to the nearest whole number unless stated.}
+\bigskip
+
+\section*{3.1 Arithmetic sequences}
+\begin{solbox}[Solution 3.1 \basic{B1}] Yes, it is arithmetic. First term $a=5$; common difference $d=8-5=3$.\end{solbox}
+
+\begin{solbox}[Solution 3.1 \basic{B2}] $T_{n+1}=T_{n}-5$, $T_1=12$. (Each term falls by $5$.)\end{solbox}
+
+\begin{solbox}[Solution 3.1 \basic{B3}] $T_{10}=a+(10-1)d=4+9(3)=4+27=31$.\end{solbox}
+
+\begin{solbox}[Solution 3.1 \medum{M1}] The frog climbs $3$ m up the first day and slips $1$ m back that night. So after day 1: net up $3-1=2$ m. Net gain is $2\,$m per complete day. To reach a net $18$ m: $2n=18$ $\Rightarrow$ $n=9$ complete days.\end{solbox}
+
+\begin{solbox}[Solution 3.1 \medum{M2}] Two equations: $T_{4}=a+3d=30$ and $T_{12}=a+11d=70$. Subtract: $8d=40$ $\Rightarrow$ $d=5$.\end{solbox}
+
+\begin{solbox}[Solution 3.1 \medum{M3}] $d=4$, so $T_{10}=3+9(4)=39$. Sum: $S_{10}=\dfrac{10}{2}(T_1+T_{10})=5(3+39)=5(42)=210$.\end{solbox}
+
+\begin{solbox}[Solution 3.1 \hard{H1}] Use $T_{n}=a+(n-1)d$.
+\begin{align*}
+T_5+T_{12}&=(a+4d)+(a+11d)=2a+15d=60\\
+&\Rightarrow a+7.5d=30.
+\end{align*}
+$T_8=a+7d$. The relationship between $T_8$ and $a+7.5d$ gives
+\[
+T_8=(a+7.5d)-0.5d = 30-0.5d.
+\]
+Without a numeric $d$ a single value cannot be named. Standard textbook convention: state that $T_8 = 30-0.5d$. One valid parameterisation is $d=8$, $a=-30$: check $T_5+T_{12}=(-30+32)+(-30+88)=2+58=60$; $T_8=-30+56=26$.\end{solbox}
+
+\begin{solbox}[Solution 3.1 \hard{H2}] Arithmetic: $a=30$, $d=6$. Last row $\,n=20$: $T_{20}=30+19(6)=30+114=144$. Sum (total seats): $S_{20}=\dfrac{20}{2}(T_1+T_{20})=10(30+144)=10(174)=1740$ seats.\end{solbox}
+
+\section*{3.2 Geometric sequences}
+\begin{solbox}[Solution 3.2 \basic{B1}] Yes, geometric. First term $a=3$; common ratio $r=6/3=2$.\end{solbox}
+
+\begin{solbox}[Solution 3.2 \basic{B2}] $T_6=4\cdot 3^{5}=4\cdot 243=972$.\end{solbox}
+
+\begin{solbox}[Solution 3.2 \basic{B3}] $r=0.85 = 1-0.15$: a $15\%$ \emph{decrease} per step.\end{solbox}
+
+\begin{solbox}[Solution 3.2 \medum{M1}] $P_n=240(1.03)^{n-1}$. $P_5=240(1.03)^{4}=240\cdot 1.1255=270.12\approx 270$ people.\end{solbox}
+
+\begin{solbox}[Solution 3.2 \medum{M2}] Solve $100(0.5)^{n-1}<1$. Take logs: $(n-1)\ln(0.5)<\ln(0.01)$ $\Rightarrow$ $n-1>\dfrac{\ln(100)}{\ln(2)}\approx 6.643$. Hence $n\geqslant 8$.\end{solbox}
+
+\begin{solbox}[Solution 3.2 \medum{M3}] $V_n=1200(0.85)^{n-1}$. $V_4=1200(0.85)^{3}=1200\cdot 0.6141=\$736.92$.\end{solbox}
+
+\begin{solbox}[Solution 3.2 \hard{H1}] $A_n=5000(1.045)^{n-1}$. $A_7=5000(1.045)^{6}=5000\cdot 1.3023=\$6{,}511.30$. Total interest $=\$1{,}511.30$.\end{solbox}
+
+\begin{solbox}[Solution 3.2 \hard{H2}] Doubles every 3 hours: each 3-hour interval is 1 step in the index $n$. Continuous time $t$ in hours, $B(t)=200\cdot 2^{t/3}$. Number of intervals in 24 hours is $24/3=8$, so $B(24)=200\cdot 2^{8}=200\cdot 256=51{,}200$ bacteria.\end{solbox}
+
+\section*{3.3 First-order linear recurrence relations}
+\begin{solbox}[Solution 3.3 \basic{B1}] A first-order linear recurrence has a steady state when the magnitude of the coefficient of $T_n$ is strictly less than 1 (i.e.\ $|b|<1$).\end{solbox}
+
+\begin{solbox}[Solution 3.3 \basic{B2}] Steady state $S=\dfrac{c}{1-b}=\dfrac{4}{1-0.5}=\dfrac{4}{0.5}=8$.\end{solbox}
+
+\begin{solbox}[Solution 3.3 \basic{B3}] $T_1=3$. Then $T_2=2(3)+1=7$, $T_3=2(7)+1=15$, $T_4=2(15)+1=31$.\end{solbox}
+
+\begin{solbox}[Solution 3.3 \medum{M1}] $S=\dfrac{8}{1-0.6}=\dfrac{8}{0.4}=20$.\end{solbox}
+
+\begin{solbox}[Solution 3.3 \medum{M2}] $T_1=0$, $T_2=0.6(0)+8=8$, $T_3=0.6(8)+8=12.8$, $T_4=0.6(12.8)+8=15.68$, $T_5=0.6(15.68)+8=17.408\approx 17$.\end{solbox}
+
+\begin{solbox}[Solution 3.3 \medum{M3}] Each morning $50\,$mg is added; $40\%$ is eliminated each day so the multiplier is $0.6$. Recurrence: $D_{n+1}=0.6D_n+50$. Steady state: $S=\dfrac{50}{1-0.6}=125\,\text{mg}$. Yes, the drug reaches equilibrium at $125\,\text{mg}$.\end{solbox}
+
+\begin{solbox}[Solution 3.3 \hard{H1}] Let $W_n$ be the volume after day $n$. Evaporation removes $10\%$, leaves $90\%$; rainfall adds $200\,\text{L}$ per day. Recurrence: $W_{n+1}=0.9W_n+200$. Steady state: $S=\dfrac{200}{1-0.9}=2{,}000\,\text{L}$.\end{solbox}
+
+\begin{solbox}[Solution 3.3 \hard{H2}] The multiplier $b=1.02 > 1$ in magnitude, so $|b|>1$. The condition $|b|<1$ is violated -- there is \emph{no} steady state. The population grows without bound: $P_{n+1}\approx 1.02 P_n$ in the long run.\end{solbox}
+\clearpage

@@ -1,0 +1,354 @@
+\chapter{Loans, Investments and Annuities}
+\textit{Chapter 7 of Nelson WAmaths Mathematics Applications Units 3 \& 4. We study compound interest, depreciation, reducing-balance loans, perpetuities and annuities. Syllabus dotpoints covered: 3.5.1--3.5.13.}
+
+\section{Effective interest rates}
+A nominal rate $r$ compounded $n$ times per year has the \textbf{effective rate}
+\[
+i_{\text{eff}} = \Bigl(1 + \tfrac{r}{n}\Bigr)^n - 1.
+\]
+
+\begin{bluebox}[Worked Example 1]
+Find the effective rate equivalent to $6\%$ p.a.\ compounded monthly.\par
+\textbf{Solution.} $i_{\text{eff}} = \bigl(1 + \tfrac{0.06}{12}\bigr)^{12} - 1 = (1.005)^{12} - 1 \approx 0.0617 = 6.17\%$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+What nominal rate compounded quarterly produces an effective rate of $8\%$?\par
+\textbf{Solution.} $(1 + r/4)^4 = 1.08 \Rightarrow 1 + r/4 = 1.08^{1/4} \Rightarrow r = 4(1.08^{1/4}-1) \approx 0.0774 = 7.74\%$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the formula that converts a nominal rate to an effective rate.
+\item[\basic{Basic 2}] Find the effective rate for $8\%$ compounded monthly.
+\item[\basic{Basic 3}] State which gives a higher effective rate: monthly compounding or annual compounding of the same nominal rate.
+\item[\medum{Medium 1}] A credit-card advertises $0.05\%$ per day. Compute the equivalent effective annual rate.
+\item[\medum{Medium 2}] Find the effective rate for $12\%$ compounded weekly.
+\item[\hard{Hard 1}] Compare the effective rate of $9\%$ p.a.\ compounded monthly with $9.2\%$ compounded quarterly. Which gives the higher annual return?
+\item[\hard{Hard 2}] A bank offers $6.0\%$ compounded quarterly. A competitor offers $6.05\%$ compounded annually. Which has the higher effective rate?
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $i_{\text{eff}} = (1 + r/n)^n - 1$.
+\item \basic{B2.} $(1 + 0.08/12)^{12} - 1 = 0.0830 = 8.30\%$.
+\item \basic{B3.} Monthly compounding gives the higher effective rate.
+\item \medum{M1.} $(1+0.0005)^{365} - 1 \approx 0.1989 = 19.89\%$.
+\item \medum{M2.} $(1 + 0.12/52)^{52} - 1 \approx 0.1273 = 12.73\%$.
+\item \hard{H1.} $0.09$: $(1.0075)^{12}-1 = 9.381\%$. $0.092$: $(1.023)^4-1 = 9.45\%$. The $9.2\%$ quarterly option wins.
+\item \hard{H2.} Bank A: $(1.015)^4 - 1 = 6.136\%$. Bank B: $6.05\%$. Bank A wins.
+\end{itemize}
+\clearpage
+
+\section{Reducing balance depreciation}
+Reducing-balance depreciation follows the recurrence
+\[
+V_{n+1} = V_n \cdot \bigl(1 - \tfrac{r}{100}\bigr), \quad V_0 = V_0,
+\]
+or equivalently
+\[
+V_n = V_0 \bigl(1 - \tfrac{r}{100}\bigr)^n.
+\]
+
+\begin{bluebox}[Worked Example 1]
+A car worth \$30,000 depreciates at $15\%$ p.a.\ for $5$ years. Find its value.\par
+\textbf{Solution.} $V_5 = 30,000 \times (0.85)^5 = 30,000 \times 0.4437 = \$13,310.55$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A machine costing \$50,000 loses $12\%$ each year. After how many years is the value below \$20,000?\par
+\textbf{Solution.} $50,000 (0.88)^n < 20,000 \Rightarrow (0.88)^n < 0.4 \Rightarrow n > 7.05$. After $8$ years. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the rule for reducing-balance depreciation.
+\item[\basic{Basic 2}] Find the value of a \$20,000 car after $3$ years of $10\%$ depreciation.
+\item[\basic{Basic 3}] What kind of decay is depreciation?
+\item[\medum{Medium 1}] A printer worth \$4,000 depreciates $20\%$ per year. Find its value after $4$ years.
+\item[\medum{Medium 2}] An asset worth \$100,000 depreciates by $7\%$ per year. Find its value after $6$ years.
+\item[\hard{Hard 1}] Solve $V_n = V_0 r^n = 0.4 V_0$ for $r = 0.85$ -- find $n$.
+\item[\hard{Hard 2}] A truck depreciates $15\%$ per year. After how many years will the truck be worth less than one third of the original price?
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $V_n = V_0 (1-r)^n$.
+\item \basic{B2.} $V_3 = 20,000 (0.9)^3 = \$14,580$.
+\item \basic{B3.} Geometric (exponential) decay.
+\item \medum{M1.} $V_4 = 4000 (0.8)^4 = \$2,048$.
+\item \medum{M2.} $V_6 = 100,000 (0.93)^6 = \$64,646$.
+\item \hard{H1.} $(0.85)^n = 0.4 \Rightarrow n = \log(0.4) / \log(0.85) \approx 5.69 \approx 6$ years.
+\item \hard{H2.} $(0.85)^n < 1/3 \Rightarrow n > \log(0.333) / \log(0.85) \approx 8.7 \approx 9$ years.
+\end{itemize}
+\clearpage
+
+\section{Using finance solvers}
+A finance solver requires six pieces of information. The CAS \textbf{sign convention} is:
+
+\begin{keybox}[Sign convention -- Cash flow]
+\begin{itemize}[leftmargin=*]
+\item Money \textbf{in} to you is positive: received loan, deposits received.
+\item Money \textbf{out} of your pocket is negative: deposit, repayment, depreciation input.
+\end{itemize}
+The variables: $N$ (number of periods), $I\%$ (annual rate), $PV$ (present value), $PMT$ (payment per period), $FV$ (future value), $P/Y$ and $C/Y$ (compoundings per year).
+\end{keybox}
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.301]} A \$36,000 investment earns $8.1\%$ p.a.\ compounded monthly for $5$ years. Find the future value.\par
+\textbf{Solution.} Solver: $N=60$, $I\%= 8.1$, $PV = -36,000$, $PMT = 0$, $P/Y = 12$, $C/Y = 12$. Output: $FV = \$53,901.49$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+You deposit \$5,000 at $4\%$ compounded quarterly for $3$ years. Find the future value.\par
+\textbf{Solution.} Solver: $N = 12$, $I\% = 4$, $PV = -5,000$, $PMT = 0$, $P/Y = 4$, $C/Y = 4$. $FV = \$5,000 (1.01)^{12} = \$5,634.13$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the sign convention: is a loan received positive or negative?
+\item[\basic{Basic 2}] State the value of $N$ if a deposit compounds quarterly for $5$ years.
+\item[\basic{Basic 3}] State the formula for compound interest using finance solver variables.
+\item[\medum{Medium 1}] A \$10,000 deposit earns $5\%$ p.a.\ compounded monthly for $4$ years. Set up solver variables and find $FV$.
+\item[\medum{Medium 2}] A loan of \$3,500 compounds annually at $8\%$. After $3$ years find the total interest.
+\item[\hard{Hard 1}] An initial \$15,000 investment compounds monthly at $6\%$ p.a. Find the total interest after 10 years.
+\item[\hard{Hard 2}] State three examples of money flows that should be entered as negative in the solver and three that should be positive.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Positive (you receive money).
+\item \basic{B2.} $N = 20$.
+\item \basic{B3.} $FV = -PV(1 + i/k)^{Nk}-PMT\bigl(\frac{(1+i/k)^{Nk}-1}{i/k}\bigr)$.
+\item \medum{M1.} $N = 48$, $I\% = 5$, $PV = -10,000$, $PMT = 0$, $P/Y=C/Y=12$. $FV = 10,000(1+0.05/12)^{48} = \$12,222.04$.
+\item \medum{M2.} $FV = 3500 (1.08)^3 = \$4,409.86$. Interest = \$909.86.
+\item \hard{H1.} $FV = 15,000 (1.005)^{120} = \$27,283.32$. Interest = \$12,283.32.
+\item \hard{H2.} Positive: loan received, inheritance, wage (if you keep track from a borrower perspective). Negative: deposit made, repayment, depreciation rate.
+\end{itemize}
+\clearpage
+
+\section{Reducing balance loans}
+A \textbf{reducing-balance loan} pays off both interest and principal each period. The recurrence is
+\[
+V_{n+1} = \bigl(1 + \tfrac{r}{100}\bigr) V_n - d.
+\]
+A related formula used in solvers is
+\[
+\text{Total interest} = N \times PMT - (PV - FV).
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.310}] A \$20,000 loan at $18\%$ p.a.\ compounded quarterly (rate per quarter $4.5\%$) is repaid with quarterly payments of \$5,570. Using the recurrence manually, find the closing balance after the second quarter ($A$).\par
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*]
+\item Q1: $V_1 = 20,000$. Interest = $20,000 \times 0.045 = 900$. New $V = 20,900 - 5,570 = 15,330$.
+\item Q2: Interest = $15,330 \times 0.045 = 689.85$. New $V = 15,330 + 689.85 - 5,570 = 10,449.85$.
+\end{itemize}
+\qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+\textsc{[p.322}] A loan of \$30,000 at $8.5\%$ p.a.\ compounded monthly has monthly repayments of \$650. Find the balance after $2$ years.\par
+\textbf{Solution.} Solver: $N = 24$, $I\% = 8.5$, $PV = 30,000$, $PMT = -650$, $FV = ?$, $P/Y=C/Y = 12$. $FV = \$24,989$. (We compute via CAS the running balance after 24 periods.) \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Write down the recurrence relation for a reducing-balance loan.
+\item[\basic{Basic 2}] A loan has a balance of \$8,000 at $5\%$ per period. Calculate the interest this period.
+\item[\basic{Basic 3}] State the connection between the solver variables $N \times PMT$ and \emph{total repayments}.
+\item[\medum{Medium 1}] A loan of \$12,000 at $6\%$ p.a.\ compounded monthly is repaid by \$250 monthly payments. Set up the solver and find the balance after $1$ year.
+\item[\medum{Medium 2}] A loan of \$5,000 at $7\%$ p.a.\ compounded monthly is repaid with \$200 monthly payments. How long does it take to repay the loan? (Use the solver.)
+\item[\hard{Hard 1}] A loan of \$40,000 has a monthly repayment of \$900. The interest rate is $8\%$ p.a.\ compounded monthly. Find the number of months and the total interest paid.
+\item[\hard{Hard 2}] Calculate the monthly repayment required to clear a loan of \$50,000 over 30 years at $6\%$ compounded monthly. Use the result to find the total interest.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $V_{n+1} = V_n (1+r) - d$.
+\item \basic{B2.} \$400.
+\item \basic{B3.} $N \times PMT$ = total amount repaid over the life of the loan.
+\item \medum{M1.} $N=12$, $I\% = 6$, $PV = 12,000$, $PMT = -250$. $FV = \$9,316.27$ after 12 months.
+\item \medum{M2.} $N = ?$ solve; approximately 27 months.
+\item \hard{H1.} $N \approx 53$ months; total payments $53 \times 900 \approx \$47,700$, so interest $\approx \$7,700$.
+\item \hard{H2.} Set $N = 360$, $I\% = 6$, $PV = 50,000$, $FV = 0$. CAS gives $PMT \approx -\$299.78$. Total repaid $=\$107,919$ and interest $\approx \$57,919$.
+\end{itemize}
+\clearpage
+
+\section{Finance solvers for reducing balance loans}
+The CAS finance solver finds any one unknown given the other five variables. The key sign convention is repeated here in the form of a simple in/out rule.
+
+\begin{bluebox}[Worked Example 1]
+A loan of \$25,000 at $7.5\%$ p.a.\ compounded monthly is repaid with \$600 per month. Find the number of payments.\par
+\textbf{Solution.} Solver: $PV=25,000$, $I\% = 7.5$, $PMT = -600$, $FV = 0$, $P/Y=C/Y=12$. Solve for $N$. CAS: $N \approx 46.6 \Rightarrow 47$ months. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+Use the solver to find the balance after $5$ years of a \$100,000 loan at $5\%$ compounded monthly with \$550 monthly payments.\par
+\textbf{Solution.} Solver: $N = 60$, $I\% = 5$, $PV = 100,000$, $PMT = -550$, $P/Y=C/Y=12$, $FV = ?$. $FV = \$81,420.62$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State which variables must be entered as negative in the CAS solver for a loan.
+\item[\basic{Basic 2}] State which is required to clear a loan: payments must equal $0$ at the end ($FV=0$) or remain non-zero?
+\item[\basic{Basic 3}] Find the future value after $3$ years of \$5,000 receiving interest $6\%$ annually with no extra payment.
+\item[\medum{Medium 1}] A borrower takes \$15,000 over $10$ years at $7\%$ compounding monthly. Find the monthly payment.
+\item[\medum{Medium 2}] Calculate the total interest paid over $5$ years on \$12,000 at $6\%$ compounded monthly, with \$300 monthly payments.
+\item[\hard{Hard 1}] A loan of \$80,000 is repaid with \$1,200 monthly payments at $6\%$ compounded monthly. Find the total interest and comment on the percentage of the loan that is interest.
+\item[\hard{Hard 2}] Compare the total interest of two loans of \$20,000, both at $8\%$ monthly, one repaid over $3$ years and the other over $6$ years.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $PMT$ (negative) and any initial payment out of your pocket.
+\item \basic{B2.} $FV = 0$.
+\item \basic{B3.} $\$5,000 \times 1.06^3 = \$5,955.08$.
+\item \medum{M1.} $N=120$, $I\% = 7$, $PV = 15,000$, $FV = 0$. $PMT \approx \$174.06$.
+\item \medum{M2.} $N=60$, $PV=12,000$, $PMT=-300$. Total repaid $=\$18,000$, interest $\approx\$6,000$.
+\item \hard{H1.} $N \approx 80$ months. Total repaid $\approx \$96,000$. Interest $\approx \$16,000$, which is $20\%$ of the loan principal.
+\item \hard{H2.} 3-year option: PMT $\approx \$627$; total $\$22,572$; interest $\$2,572$. 6-year option: PMT $\approx \$340$; total $\$24,440$; interest $\$4,440$. Stretching the term reduces repayments but increases total interest.
+\end{itemize}
+\clearpage
+
+\section{Changing the terms of reducing balance loans}
+Loans can be renegotiated by changing the payment, the rate, the number of payments or compounding frequency.
+
+\begin{bluebox}[Worked Example 1]
+A borrower has \$18,460 left on a loan at $6\%$ p.a.\ compounded monthly. The new payment is lower but they want the loan cleared in $5$ years. Find the new monthly payment.\par
+\textbf{Solution.} $N=60$, $I\% = 6$, $PV = 18,460$, $FV = 0$, $P/Y=C/Y=12$. $PMT \approx \$356.69$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State what changes if the number of payments is increased with all else equal.
+\item[\basic{Basic 2}] State what happens to total interest if the monthly payment is decreased.
+\item[\basic{Basic 3}] State the principal remaining after the loan is fully repaid ($FV = ?$).
+\item[\medum{Medium 1}] A borrower has \$10,000 at $6\%$ p.a.\ monthly and the loan is renegotiated to clear in $3$ years. Find the new monthly payment.
+\item[\medum{Medium 2}] A borrower renegotiates their \$8,000 loan to clear in $2$ years at $8\%$ compounded monthly. Find the new monthly payment and the saving on interest.
+\item[\hard{Hard 1}] A borrower can choose between clearing in $4$ years at $6\%$ compounded monthly, or extending to $5$ years at $7\%$ compounded monthly. Compare the monthly payments and total interest.
+\item[\hard{Hard 2}] A borrower has \$12,000 at $6\%$ monthly and currently pays \$500 per month. They negotiate a lower payment, extending the loan. Find the new term if the payment drops to \$400.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Payments per period decrease.
+\item \basic{B2.} Total interest increases.
+\item \basic{B3.} $FV = 0$.
+\item \medum{M1.} $PMT \approx \$304.22$.
+\item \medum{M2.} $PMT \approx \$362.50$. Interest savings depend on the original term.
+\item \hard{H1.} $4$-year PMT $\approx \$234.85$; $5$-year PMT $\approx \$237.06$. Lower payment over longer term but more total interest.
+\item \hard{H2.} Solver $PMT = -400$, $PV = 12,000$, $I\% = 6$, $FV = 0$; solve for $N \approx 32.7$ months $\Rightarrow$ $33$ months.
+\end{itemize}
+\clearpage
+
+\section{Annuities}
+An \textbf{annuity} receives equal payments at equal intervals. The recurrence is
+\[
+V_{n+1} = \bigl(1 + \tfrac{r}{100}\bigr) V_n - d,
+\]
+where the value initially rises while deposits are made and starts to fall once withdrawals begin.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.355}] A \$50,000 annuity earns $5.5\%$ p.a.\ compounded quarterly with quarterly payments of \$2,500 (withdrawals). Find the balance after $2$ years (8 quarters).\par
+\textbf{Solution.} Recurrence: $V_{n+1} = 1.01375 V_n - 2,500$.\par\smallskip
+$V_0 = 50,000$; iterate eight quarters: $V_8 \approx \$33,940$ (use CAS for accuracy). \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define an annuity.
+\item[\basic{Basic 2}] State the value of $r$ (per period) when the annual rate is $6\%$ compounded monthly.
+\item[\basic{Basic 3}] State whether a deposit made by the annuity holder is positive or negative in the solver.
+\item[\medum{Medium 1}] A \$20,000 annuity earns $6\%$ p.a.\ monthly and receives \$800 monthly contributions. Find the balance after $3$ years.
+\item[\medum{Medium 2}] An annuity of \$40,000 earns $5\%$ p.a.\ monthly and pays \$2,500 per month. Find the balance after $1$ year.
+\item[\hard{Hard 1}] An annuity starts with \$30,000 and pays \$3,000 quarterly withdrawals while earning $6\%$ p.a.\ compounded quarterly. Find how many quarterly withdrawals can be made before the balance runs out.
+\item[\hard{Hard 2}] A saver has a \$10,000 annuity paying $4\%$ p.a.\ compounded monthly. They add \$500 monthly. How long until the balance exceeds \$30,000?
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} A fund that pays out or receives equal sums at equal intervals.
+\item \basic{B2.} $r = 0.06/12 = 0.005$.
+\item \basic{B3.} Negative (money flowing out of the saver's pocket into the fund).
+\item \medum{M1.} Recurrence gives $V_{36} \approx \$53,490$.
+\item \medum{M2.} $V_{12} \approx \$10,890$.
+\item \hard{H1.} Use $PMT = -3,000$, $PV = 30,000$, $I\% = 6$, $P/Y = C/Y = 4$, $FV = 0$. $N \approx 11.2$ so 11 full quarters.
+\item \hard{H2.} $PMT = -500$, $PV = -10,000$, $I\% = 4$, $FV = 30,000$, $P/Y = C/Y = 12$. $N \approx 38.4$ months.
+\end{itemize}
+\clearpage
+
+\section{Perpetuities}
+A \textbf{perpetuity} pays forever. The annual payment equals the annual interest, so the balance never changes:
+\[
+\text{withdrawal} = \tfrac{r}{100} \times V_0.
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.358}] A trust of \$500,000 earns $3.5\%$ p.a.\ compounded quarterly.\par\smallskip
+\textbf{(a)} Find the quarterly withdrawal that the perpetuity can sustain. \par\smallskip
+\textbf{(b)} State the balance after $5$ years. \par\smallskip
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*]
+\item (a) Effective quarterly rate $= 0.035/4 = 0.00875$. Withdrawal $= 500,000 \times 0.00875 = \$4,375$.
+\item (b) The balance remains at \$500,000.
+\end{itemize}
+\qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the formula for the annual perpetual payment.
+\item[\basic{Basic 2}] A perpetuity of \$200,000 earns $6\%$ p.a.\ annual. Calculate the annual payment.
+\item[\basic{Basic 3}] State the balance after any number of years of a perpetuity.
+\item[\medum{Medium 1}] A perpetuity of \$1,000,000 earns $5\%$ compounded quarterly. Find the quarterly payment.
+\item[\medum{Medium 2}] A perpetuity of \$250,000 is to provide \$1,500 weekly payments. What annual rate (compounded weekly) is required?
+\item[\hard{Hard 1}] Calculate the perpetual annual payment of a \$50,000 perpetuity earning $4\%$ compounded monthly. State any assumptions.
+\item[\hard{Hard 2}] A $\$1,000,000$ fund today must fund a perpetual scholarship of \$50,000 p.a.\ What constant annual rate must the fund earn?
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $d = \tfrac{r}{100} \times V_0$.
+\item \basic{B2.} $d = 0.06 \times 200,000 = \$12,000$.
+\item \basic{B3.} Constant equal to the principal $V_0$.
+\item \medum{M1.} $r = 0.05/4 = 0.0125$. Payment $= 1,000,000 \times 0.0125 = \$12,500$.
+\item \medum{M2.} $\$1500 \times 52 = \$78,000$ per year $= r \times 250,000$. $r = 0.312 = 31.2\%$ weekly.
+\item \hard{H1.} $r = 0.04/12 = 0.00333$. $d = 50,000 \times 0.00333 = \$166.67$ per month -- this is the monthly payment.
+\item \hard{H2.} $50,000 = r \times 1,000,000 \Rightarrow r = 0.05 = 5\%$ p.a.
+\end{itemize}
+\clearpage
+
+\section{Annuity investments}
+An annuity \emph{investment} receives regular deposits:
+\[
+V_{n+1} = \bigl(1 + \tfrac{r}{100}\bigr)V_n + d.
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.366}] A \$6,000 lump-sum is invested at $7\%$ p.a.\ compounded monthly with monthly deposits of \$200. Find the balance after $3$ years.\par
+\textbf{Solution.} Solver: $N = 36$, $I\% = 7$, $PV = -6,000$, $PMT = -200$, $FV = ?$, $P/Y=C/Y=12$. $FV \approx \$16,540$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the recurrence for an annuity investment.
+\item[\basic{Basic 2}] State the sign of a monthly deposit made into the investment in the CAS solver.
+\item[\basic{Basic 3}] State whether the balance of an annuity investment grows monotonically.
+\item[\medum{Medium 1}] A \$10,000 investment at $5\%$ p.a.\ monthly with \$400 monthly deposits. After $5$ years, find $FV$.
+\item[\medum{Medium 2}] Find the total amount deposited over $10$ years if someone adds \$300 monthly to a savings account.
+\item[\hard{Hard 1}] \$20,000 is invested at $6\%$ p.a.\ monthly with \$500 monthly deposits. Compare the balance after $10$ years with the balance if monthly deposits were \$600.
+\item[\hard{Hard 2}] An investor targets a balance of \$200,000 in $20$ years from a \$10,000 lump sum at $6\%$ monthly compounding. Solve the CAS for the monthly deposit.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $V_{n+1} = (1+r)V_n + d$.
+\item \basic{B2.} Negative (you pay in).
+\item \basic{B3.} Generally yes, as long as interest and deposits are positive.
+\item \medum{M1.} $FV \approx \$40,000$ (CAS).
+\item \medum{M2.} $\$300 \times 120 = \$36,000$.
+\item \hard{H1.} \$500 deposits: $\approx \$99,420$. \$600 deposits: $\approx \$115,420$.
+\item \hard{H2.} Solve $N = 240$, $I\% = 6$, $PV = -10,000$, $FV = 200,000$, $P/Y=C/Y=12$ for $PMT \Rightarrow \approx \$240$.
+\end{itemize}
+\clearpage

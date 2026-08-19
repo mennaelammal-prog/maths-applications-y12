@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!60!black}
+
+\definecolor{keyblue}{HTML}{1F4E79}
+\definecolor{keyyellow}{HTML}{C9A227}
+\definecolor{keyred}{HTML}{C0392B}
+\definecolor{keygreen}{HTML}{2E7D32}
+\definecolor{keypurple}{HTML}{6A1B9A}
+
+\newcommand{\basic}[1]{\fcolorbox{keyblue}{blue!10}{\strut B\,\,#1}}
+\newcommand{\medum}[1]{\fcolorbox{keyyellow}{yellow!20}{\strut M\,\,#1}}
+\newcommand{\hard}[1]{\fcolorbox{keyred}{red!10}{\strut H\,\,#1}}
+
+\newtcolorbox{solbox}[1][]{
+  colback=blue!3,colframe=blue!60!black,boxrule=0.5pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=6pt,yshift=-4pt},
+  boxed title style={colback=blue!70!black,size=small},
+  sharp corners, before skip=4pt, after skip=4pt, breakable
+}
+\newtcolorbox{keybox}[1][]{
+  colback=purple!3,colframe=purple!60!black,boxrule=0.5pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=6pt,yshift=-4pt},
+  boxed title style={colback=purple!60!black,size=small},
+  sharp corners, before skip=4pt, after skip=4pt, breakable
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{keyblue}}
+  {\chaptertitlename\ \thechapter}{18pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{keyblue}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{keyblue}}
+  {\thesubsection}{1em}{}
+
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Companion Answer Key -- Year 12 ATAR Mathematics Applications}}
+\fancyhead[R]{\small\thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}

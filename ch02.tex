@@ -1,0 +1,199 @@
+\chapter{Bivariate Data Analysis}
+\textit{Chapter 2 of Nelson WAmaths Mathematics Applications Units 3 \& 4. We extend the scatterplot work of Chapter 1 by fitting a least-squares line, quantifying how well the line fits through the coefficient of determination, making predictions, and analysing residuals. Syllabus dotpoints covered: 3.1.9--3.1.16.}
+
+\section{The least-squares line}
+When two numerical variables are linearly associated we can summarise the relationship with the \textbf{least-squares line of best fit}. The equation of the line is
+\[
+y = ax + b
+\]
+where $a$ is the slope (\textbf{gradient}) and $b$ is the $y$-intercept. The line is fitted so that it minimises the sum of the squared vertical distances (residuals) from each data point.
+
+\begin{bluebox}[Worked Example 1 --- Car depreciation]
+\textsc{[p.41]} The least-squares equation that relates the age of a car (years) to its selling price is
+\[
+\text{price} = -3890 \times \text{age} + 40,000.
+\]
+Interpret the slope and the $y$-intercept.\par
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*]
+\item Slope $a = -3890$: for every extra year of age we expect the selling price to drop by $\$3890$.
+\item Intercept $b = \$40,000$: a brand-new car (age $=0$) is expected to sell for $\$40,000$.
+\end{itemize}
+Predict the price of a 5-year-old car:
+\[
+\hat{y} = -3890(5) + 40,000 = -19,450 + 40,000 = \$20,550. \qed
+\]
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2 --- Hand-span prediction]
+\textsc{[p.43]} The relationship between a student's height (cm) and hand-span (cm) gives the equation
+\[
+\text{hand span} = 0.19 \times \text{height} - 11.
+\]
+A new student is $170\,$cm tall. Predict her hand span.\par
+\textbf{Solution.} $\hat{y} = 0.19(170) - 11 = 32.3 - 11 = 21.3\,$cm. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3 --- Building a CAS line]
+\textsc{[p.45]} Use the eight (height, femur) data points to find the least-squares line. The CAS gives $a = 0.272$ and $b = 1.94$, so
+\[
+\text{femur} = 0.272 \times \text{height} + 1.94.
+\]
+Predict the femur length of someone $188\,$cm tall.
+\par\smallskip\textbf{Solution.} $\hat{y} = 0.272(188) + 1.94 = 51.136 + 1.94 = 53.08\,$cm. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the slope and the $y$-intercept of $y = -3890x + 40,000$.
+\item[\basic{Basic 2}] State the slope and the $y$-intercept of $y = 5x + 90$.
+\item[\basic{Basic 3}] For $y = 0.19x - 11$, by how much does $y$ change when $x$ increases by 1?
+\item[\medum{Medium 1}] Use the line $y = 5x + 90$ to predict $y$ when $x = 12$.
+\item[\medum{Medium 2}] Use $y = -125x + 2212$ to predict $y$ when $x = 4$.
+\item[\medum{Medium 3}] A study of weekly hours of revision ($x$) versus exam score ($y$) returns the line $\text{score} = 4.3x + 32$. Predict the score of a student who revises for $6$ hours.
+\item[\hard{Hard 1}] The line is $y = ax + b$ with $a = -32$ and $b = 2400$. A value of $x = 11$ gives a predicted $y$ of $\hat{y} = 2048$. Calculate the residual if the actual value was $y = 2120$. State whether the residual is positive or negative and what that tells you.
+\item[\hard{Hard 2}] A scatterplot of age vs.\ reaction time has least-squares line $\text{RT} = 4.2\text{age} + 180$ (ms). Identify the explanatory and response variables, interpret $a$ and $b$, and predict the reaction time of a $30$-year-old.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Slope $a = -3890$, intercept $b = \$40,000$.
+\item \basic{B2.} $a = 5$, $b = 90$.
+\item \basic{B3.} $y$ increases by $0.19$.
+\item \medum{M1.} $\hat{y} = 5(12) + 90 = 150$.
+\item \medum{M2.} $\hat{y} = -125(4) + 2212 = 1712$.
+\item \medum{M3.} Score $=4.3(6) + 32 = 25.8 + 32 = 57.8$.
+\item \hard{H1.} $\hat{y} = -32(11) + 2400 = -352 + 2400 = 2048$. Residual $= y - \hat{y} = 2120 - 2048 = +72$. Positive residuals mean the actual value is \emph{above} the line.
+\item \hard{H2.} Explanatory: age; response: reaction time. Slope $4.2$\,ms/year of age; intercept $180\,$ms reaction time at age zero (extrapolated). At age 30: RT $= 4.2(30) + 180 = 126 + 180 = 306\,$ms.
+\end{itemize}
+\clearpage
+
+\section{The coefficient of determination}
+The coefficient of determination is $r^2$. It converts the correlation coefficient into a measure of how much of the variation in $y$ is explained by variation in $x$. A value of $r^2 \times 100\%$ of the variation in the response variable can be explained by the variation in the explanatory variable. The textbook describes $r^2 \geq 0.70$ as a generally strong association.
+
+\begin{bluebox}[Worked Example 1]
+A study of height vs.\ hand-span has $r^2 = 0.85$. Interpret.\par
+\textbf{Solution.} $85\%$ of the variation in hand-span can be explained by the variation in height. The remaining $15\%$ is due to other factors. The relationship is strong. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A study of minimum daily temperature ($x$) versus maximum daily temperature ($y$) has $r^2 = 0.925$. Interpret.\par
+\textbf{Solution.} $92.5\%$ of the variation in maximum temperature can be explained by the variation in minimum temperature. The model is very strong. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+A study of age (23--25) vs.\ body density has $r = -0.66$. Calculate $r^2$ and interpret.\par
+\textbf{Solution.} $r^2 = (-0.66)^2 = 0.4356$. $43.6\%$ of the variation in body density is explained by age. Moderate strength -- other factors also affect body density. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the formula for the coefficient of determination in terms of $r$.
+\item[\basic{Basic 2}] If $r = 0.9$, find $r^2$.
+\item[\basic{Basic 3}] State the general rule of thumb for $r^2$ to be considered "high".
+\item[\medum{Medium 1}] If $r = -0.7$, what does $r^2$ equal, and what does this mean?
+\item[\medum{Medium 2}] A study reports $r^2 = 0.85$. What percentage of variation in $y$ is \emph{not} explained by $x$?
+\item[\medum{Medium 3}] Two studies both have $r = 0.85$. Their $r^2$ values are both $0.7225$. A third study reports $r = -0.85$. How does its $r^2$ compare?
+\item[\hard{Hard 1}] A study of $12$ men's age (23--25) and body density has $r = -0.66$. Write a sentence interpreting $r^2$ in context, and identify what might account for the unexplained variation.
+\item[\hard{Hard 2}] A scatterplot is described as having $r = 0$. The $r^2$ value is $0$. Explain in plain English what this means.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $r^2$ -- the correlation coefficient squared.
+\item \basic{B2.} $0.81$.
+\item \basic{B3.} $r^2 \ge 0.70$ (or $|r| \ge 0.84$).
+\item \medum{M1.} $r^2 = 0.49$. $49\%$ of the variation in $y$ is explained by the variation in $x$.
+\item \medum{M2.} $15\%$.
+\item \medum{M3.} All three have the same $r^2 = 0.7225$ -- only the direction of the relationship changes.
+\item \hard{H1.} $r^2 = 0.4356$. About $44\%$ of the variation in body density is explained by age; the other $56\%$ is due to factors such as diet, exercise, body composition and bone density.
+\item \hard{H2.} No linear association -- none of the variation in $y$ is explained by a linear model in $x$. A non-linear relationship may still exist.
+\end{itemize}
+\clearpage
+
+\section{Making predictions}
+When the line of best fit has been obtained we use it to predict unknown responses. Predictions inside the data range are called \textbf{interpolation} (reliable). Predictions outside the data range are called \textbf{extrapolation} (less reliable because the linear pattern may not continue).
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.55]} The line is $\text{height (cm)} = 5 \times \text{age (years)} + 90$ for ages 7--19. Predict the height of a 15-year-old and a 24-year-old.\par
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*]
+\item 15-year-old (inside the data range): $\hat{y} = 5(15) + 90 = 165\,$cm. This is \textbf{interpolation}.
+\item 24-year-old (outside): $\hat{y} = 5(24) + 90 = 210\,$cm. This is \textbf{extrapolation} and is unreliable.
+\end{itemize} \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+\textsc{[p.56]} The line relates gas consumption (kWh) to outside temperature: $\text{kWh} = -125 \times \text{temperature} + 2212$. A house uses $1000\,$kWh of gas. Predict the temperature.\par
+\textbf{Solution.} Substitute $1000 = -125T + 2212$ $\Rightarrow$ $-125T = -1212$ $\Rightarrow$ $T = 9.7^\circ$C. Within the data range; this is interpolation, so the estimate is reliable. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define \emph{interpolation} and \emph{extrapolation}.
+\item[\basic{Basic 2}] The line $\text{femur} = 0.272\,\text{height} + 1.94$ was fitted to heights of $150$--$190\,$cm. Predict the femur length of someone $170\,$cm tall and state whether the prediction is interpolation or extrapolation.
+\item[\basic{Basic 3}] A study of Year 7--12 students relates number of hours of sleep to reaction time. Is a prediction for a Year 10 student \emph{interpolation} or \emph{extrapolation}?
+\item[\medum{Medium 1}] The line $\text{RT} = 4.2\text{age} + 180$ was fitted for adults aged $20$--$60$. Predict RT for a $40$-year-old and state whether the prediction is interpolation or extrapolation.
+\item[\medum{Medium 2}] The line $\text{price} = -3890\text{age} + 40,000$ is fitted for cars $0$--$10$ years old. Predict the price of a $20$-year-old car. State whether the prediction is interpolation or extrapolation and comment on reliability.
+\item[\hard{Hard 1}] The line $\text{price} = -3890\text{age} + 40,000$ is fitted for cars $0$--$10$ years old. Predict the maximum and minimum prices within the data range and state which type of prediction each is.
+\item[\hard{Hard 2}] A study of daily maximum temperature ($y$) on minimum temperature ($x$) for the year $2019$ has the line $\text{max} = 0.85 \times \text{min} + 6.2$. Predict the maximum temperature if the minimum is $18^\circ$C and explain whether the result is an interpolation or extrapolation.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Interpolation: predicting a value within the data range. Extrapolation: predicting outside the data range.
+\item \basic{B2.} $\hat{y} = 0.272(170) + 1.94 = 48.18\,$cm. The height lies inside $150$--$190$, so this is interpolation.
+\item \basic{B3.} Year 10 is inside Year 7--12: interpolation.
+\item \medum{M1.} RT $= 4.2(40) + 180 = 348\,$ms. Inside $20$--$60$: interpolation.
+\item \medum{M2.} $\hat{y} = -3890(20) + 40,000 = -77,800 + 40,000 = -\$37,800$. The age is outside the original range; this is extrapolation and unreliable (negative prices are impossible).
+\item \hard{H1.} Highest age inside range $=10$: $\hat{y} = -3890(10) + 40,000 = \$1,100$. Lowest age $= 0$: $\hat{y} = \$40,000$. Both are interpolation.
+\item \hard{H2.} $\text{max} = 0.85(18) + 6.2 = 15.3 + 6.2 = 21.5^\circ$C. The minimum temperature $18^\circ$C is within the 2019 data range, so this is interpolation and is reliable.
+\end{itemize}
+\clearpage
+
+\section{Residual analysis}
+A \textbf{residual} is the vertical distance between the actual data point and the predicted value of the line:
+\[
+\text{residual} = y - \hat{y}.
+\]
+A scatterplot of residuals against the explanatory variable is called a \textbf{residual plot}. If residuals are randomly scattered, the linear model is appropriate. A curved pattern in the residual plot suggests the relationship is non-linear.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.65]} For a $6$-year-old named Ethan the actual price is read from the graph as $\$17,000$ and the predicted value from the line is $\$22,000$. Find the residual and interpret.\par
+\textbf{Solution.} Residual $= 17,000 - 22,000 = -\$5,000$. The negative residual means Ethan's car sold for $\$5,000$ \emph{less} than the model predicted. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+\textsc{[p.66]} The line is $\text{height} = 0.57 \times \text{levels} + 5$ for a building. A $12$-storey building has predicted height $11.84\,$m but its actual height is $12.3\,$m. Find the residual.\par
+\textbf{Solution.} Residual $= 12.3 - 11.84 = +0.46\,$m. The positive residual means the building is taller than the model predicts. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+Mobile-phone plan data: a plan uses $5$\,GB of data. The model predicts a cost of $\$55$ but the actual cost is $\$60$. Find the residual and explain its sign.\par
+\textbf{Solution.} Residual $= 60 - 55 = +\$5$. The actual cost is above the predicted cost: customers with this plan are paying more than the linear model expects. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the formula for a residual.
+\item[\basic{Basic 2}] A data point has actual $y = 12$ and predicted $\hat{y} = 15$. Compute the residual.
+\item[\basic{Basic 3}] State the meaning of a positive residual.
+\item[\medum{Medium 1}] The line is $y = 2x + 1$. For $(2, 7)$ compute $\hat{y}$ and the residual. State whether the point lies above or below the line.
+\item[\medum{Medium 2}] A residual plot shows points forming a clear U-shape. What does this tell us about the linear model?
+\item[\medum{Medium 3}] A residual plot is randomly scattered around the horizontal axis. What does this tell us about the model?
+\item[\hard{Hard 1}] The line is $\text{height} = 5\text{age} + 90$ (ages 7--19). A student's actual height at age $10$ is $135\,$cm. Predict their height and compute the residual.
+\item[\hard{Hard 2}] For a study of adults aged $20$--$60$, an explanatory variable $x = 45$ produces a predicted reaction time of $369\,$ms. The actual value is $410\,$ms. Compute the residual and interpret in context.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Residual $= y - \hat{y}$.
+\item \basic{B2.} $12 - 15 = -3$.
+\item \basic{B3.} The actual value is above the predicted value -- the model under-predicted.
+\item \medum{M1.} $\hat{y} = 2(2) + 1 = 5$. Residual $= 7 - 5 = +2$. The point lies \emph{above} the line.
+\item \medum{M2.} The relationship is non-linear; the data follow a curve that the linear model misses.
+\item \medum{M3.} The linear model is appropriate.
+\item \hard{H1.} $\hat{y} = 5(10) + 90 = 140\,$cm. Residual $= 135 - 140 = -5\,$cm. The student is $5\,$cm shorter than predicted.
+\item \hard{H2.} Residual $= 410 - 369 = +41\,$ms. The reaction time is $41\,$ms slower than the model predicts.
+\end{itemize}
+\clearpage

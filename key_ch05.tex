@@ -1,0 +1,53 @@
+\chapter{Chapter 5 -- Paths and Cycles (Solutions)}
+\textit{23 solutions.}
+\bigskip
+
+\section*{5.1 Exploring and travelling with graphs}
+\begin{solbox}[Solution 5.1 \basic{B1}] A walk may repeat edges (and vertices); a trail always has distinct edges (vertices may repeat).\end{solbox}
+
+\begin{solbox}[Solution 5.1 \basic{B2}] A cycle is closed (the start and end vertices coincide).\end{solbox}
+
+\begin{solbox}[Solution 5.1 \basic{B3}] Example: A--B--A--C repeats the edge A--B, so it is a walk but not a trail.\end{solbox}
+
+\begin{solbox}[Solution 5.1 \medum{M1}] The sequence A--B--C--B--D repeats vertex B (and uses edge B--C twice). It is a walk (and the edge B--C is reused, so it is not even a trail).\end{solbox}
+
+\begin{solbox}[Solution 5.1 \medum{M2}] A Hamilton cycle is a cycle (closed trail visiting every vertex exactly once).\end{solbox}
+
+\begin{solbox}[Solution 5.1 \medum{M3}] A--B--C--D--C--E. Vertex C repeats; edges used are distinct (B--C used once). So it is a \emph{trail} but not a path.\end{solbox}
+
+\begin{solbox}[Solution 5.1 \hard{H1}] The sequence 1--2--3--4--5--6 uses every vertex exactly once and every edge exactly once, with no repeated vertex. It is a Hamiltonian path. To make it a Hamiltonian cycle, add the edge 6--1 so the sequence becomes 1--2--3--4--5--6--1.\end{solbox}
+
+\begin{solbox}[Solution 5.1 \hard{H2}] A trail uses distinct edges, so a trail can repeat a vertex provided no edge is reused. Example: A--B--C--B--D (vertex B repeated, but each edge appears at most once) is a trail that is not a path.\end{solbox}
+
+\section*{5.2 Eulerian and semi-Eulerian graphs}
+\begin{solbox}[Solution 5.2 \basic{B1}] A connected graph is Eulerian if and \emph{only if} every vertex has even degree.\end{solbox}
+
+\begin{solbox}[Solution 5.2 \basic{B2}] A connected graph is semi-Eulerian (has an \emph{open} Eulerian trail) if and only if exactly two vertices have odd degree.\end{solbox}
+
+\begin{solbox}[Solution 5.2 \basic{B3}] A connected graph is traversable at all only when the number of odd-degree vertices is $0$ (Eulerian) or $2$ (semi-Eulerian). Four or more odd-degree vertices means neither.\end{solbox}
+
+\begin{solbox}[Solution 5.2 \medum{M1}] Degree sequence $(2,4,2,4)$ -- all even. Provided the graph is connected, it is Eulerian.\end{solbox}
+
+\begin{solbox}[Solution 5.2 \medum{M2}] $(3,3,3,3)$ -- all odd, four of them. So the connected graph is neither Eulerian nor semi-Eulerian.\end{solbox}
+
+\begin{solbox}[Solution 5.2 \medum{M3}] $K_5$ has $\dfrac{5\cdot 4}{2}=10$ edges. Every vertex has degree $4$ (even). $K_5$ is connected. By the theorem it is Eulerian.\end{solbox}
+
+\begin{solbox}[Solution 5.2 \hard{H1}] Degree sequence $(2,2,2,3,3)$ on a connected graph: exactly two odd-degree vertices. So the graph is \emph{semi-Eulerian}. An open Eulerian trail begins at one odd-degree vertex and ends at the other.\end{solbox}
+
+\begin{solbox}[Solution 5.2 \hard{H2}] $S=4+4+3+2+2+1=16$, so $e=8$. One odd-degree vertex means neither Eulerian (needs 0) nor semi-Eulerian (needs 2). It is \emph{not} Eulerian.\end{solbox}
+
+\section*{5.3 Hamiltonian and semi-Hamiltonian graphs}
+\begin{solbox}[Solution 5.3 \basic{B1}] A Hamiltonian cycle is a cycle that visits every vertex of the graph exactly once and returns to its starting vertex.\end{solbox}
+
+\begin{solbox}[Solution 5.3 \basic{B2}] An Eulerian trail uses every edge exactly once; a Hamiltonian path/cycle uses every vertex exactly once. There is no simple degree test for Hamiltonicity.\end{solbox}
+
+\begin{solbox}[Solution 5.3 \basic{B3}] Applications include the \emph{Travelling-Salesman Problem}: planning a route that visits every city (customer) once and returns to start with the minimum travel cost.\end{solbox}
+
+\begin{solbox}[Solution 5.3 \medum{M1}] $K_4$ has two distinct Hamiltonian cycles, for example: \emph{1--2--3--4--1} and \emph{1--2--4--3--1}.\end{solbox}
+
+\begin{solbox}[Solution 5.3 \medum{M2}] No. A Hamiltonian cycle visits every vertex exactly once and may use only \emph{some} of the edges, so it is rarely also Eulerian. Conversely, an Eulerian cycle uses every edge but may repeat vertices, so it can fail to be Hamiltonian.\end{solbox}
+
+\begin{solbox}[Solution 5.3 \hard{H1}] One Hamiltonian path starting at $3$: \emph{3 -- 4 -- 5 -- 6 -- 1 -- 2}.\end{solbox}
+
+\begin{solbox}[Solution 5.3 \hard{H2}] The graph is the cycle 1--2--3--4--5--6--(back to 1). Rotating any Hamiltonian cycle gives another. Examples: \emph{1--2--3--4--5--6--1} and \emph{1--6--5--4--3--2--1} (reverse direction).\end{solbox}
+\clearpage

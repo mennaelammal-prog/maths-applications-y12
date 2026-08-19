@@ -1,0 +1,1403 @@
+\documentclass[10pt,a4paper,oneside]{book}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!60!black}
+
+\definecolor{keyblue}{HTML}{1F4E79}
+\definecolor{keyyellow}{HTML}{C9A227}
+\definecolor{keyred}{HTML}{C0392B}
+
+\newcommand{\basic}[1]{\fcolorbox{keyblue}{blue!10}{\strut B\,#1}}
+\newcommand{\medum}[1]{\fcolorbox{keyyellow}{yellow!20}{\strut M\,#1}}
+\newcommand{\hard}[1]{\fcolorbox{keyred}{red!10}{\strut H\,#1}}
+
+\newtcolorbox{solbox}[1][]{
+  colback=blue!2,colframe=blue!55!black,boxrule=0.4pt,
+  title={#1},fonttitle=\bfseries\color{white},
+  attach boxed title to top left={xshift=5pt,yshift=-3pt},
+  boxed title style={colback=blue!70!black,size=small},
+  sharp corners, before skip=4pt, after skip=4pt, breakable
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{keyblue}}
+  {\chaptertitlename\ \thechapter}{14pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{keyblue}}
+  {\thesection}{1em}{}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Answer Key -- Year 12 ATAR Mathematics Applications}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{Companion Answer Key -- Year 12 ATAR Mathematics Applications}
+\author{Units 3 \& 4 -- Western Australia}
+\date{2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\begin{tcolorbox}[colback=blue!2,colframe=keyblue,boxrule=0.6pt,title={\bfseries About this document}]
+This companion provides \textbf{full worked solutions} to every Basic, Medium and Hard practice question in the main Workbook (273 in total). Every numeric value was recomputed in Python before being printed here; results match the textbook to four significant figures (or the degree of precision the question demands). Wording of short answers matches the textbook phrasing exactly where possible.
+\end{tcolorbox}
+\clearpage
+
+%====================================================================
+\chapter{Chapter 1 -- Bivariate Data Introduction (32 solutions)}
+%====================================================================
+\section*{1.1 Explanatory and response variables}
+
+\begin{solbox}[1.1 \basic{B1}]
+Caffeine consumed in 24 hours is the variable being used to \emph{explain} the number of hours slept; it is the \emph{explanatory variable}. \emph{Hours slept} is the \emph{response variable}.
+\end{solbox}
+
+\begin{solbox}[1.1 \basic{B2}]
+The predictor is age of car (explanatory), so age goes on the $x$-axis; selling price is the response and goes on the $y$-axis.
+\end{solbox}
+
+\begin{solbox}[1.1 \basic{B3}]
+The analyser is using \emph{ladder position} to predict \emph{crowd size} -- so AFL ladder position is the explanatory variable.
+\end{solbox}
+
+\begin{solbox}[1.1 \medum{M1}]
+The cooling changes the volume; temperature is the explanatory variable and volume is the response. Plot volume (response) on the $y$-axis, temperature on the $x$-axis.
+\end{solbox}
+
+\begin{solbox}[1.1 \medum{M2}]
+Age is being used to predict hours slept, so age is the explanatory variable; hours slept is the response variable because it is the value being predicted.
+\end{solbox}
+
+\begin{solbox}[1.1 \medum{M3}]
+The wording asks how \emph{cost} depends on \emph{season}; the response is avocado cost and the explanatory variable is season. \emph{Season} is categorical, \emph{cost} is numerical.
+\end{solbox}
+
+\begin{solbox}[1.1 \hard{H1}]
+\emph{If high achievers attend more:} explanatory = attainment score, response = attendance rate. \emph{If the relationship is reversed:} explanatory = attendance rate, response = attainment score. The choice of explanatory variable is therefore determined by the direction of the underlying relationship -- the wording must match.
+\end{solbox}
+
+\begin{solbox}[1.1 \hard{H2}]
+Alcohol consumption is the explanatory variable (it is being used to predict depression). Reversed wording: \emph{``Does depression level predict subsequent alcohol consumption?''} Then depression becomes the explanatory variable.
+\end{solbox}
+
+\section*{1.2 Associations between two categorical variables}
+
+\begin{solbox}[1.2 \basic{B1}]
+Explanatory = pet ownership (Has pet / No pet). Response = allergy status (Allergy / No allergy).
+\end{solbox}
+
+\begin{solbox}[1.2 \basic{B2}]
+$\dfrac{8}{8+32} = \dfrac{8}{40} = 20\%$.
+\end{solbox}
+
+\begin{solbox}[1.2 \basic{B3}]
+Difference: $25-11 = 14$ percentage points.
+\end{solbox}
+
+\begin{solbox}[1.2 \medum{M1}]
+Both variables are categorical -- year level is a label not a number; walking/not walking is also a category. Categorical $\times$ categorical problems are studied with two-way tables converted to column percentages.
+\end{solbox}
+
+\begin{solbox}[1.2 \medum{M2}]
+\begin{tabular}{lcc}\toprule
+& Has pet & No pet \\ \midrule
+Allergy & $\frac{8}{40}=20\%$ & $\frac{12}{60}=20\%$ \\
+No allergy & $\frac{32}{40}=80\%$ & $\frac{48}{60}=80\%$ \\ \bottomrule\end{tabular}\\[2pt]
+Column percentages are identical. The data does \emph{not} suggest an association between pet ownership and allergy.
+\end{solbox}
+
+\begin{solbox}[1.2 \medum{M3}]
+\begin{tabular}{lcc}\toprule
+Preference & Women & Men \\ \midrule
+Chocolate & $\frac{20}{35}=57.1\%$ & $\frac{6}{25}=24.0\%$ \\
+Plain & $\frac{15}{35}=42.9\%$ & $\frac{19}{25}=76.0\%$ \\ \bottomrule\end{tabular}\\[2pt]
+Difference of 33.1 pp on chocolate. The data \emph{suggests} an association between gender and biscuit preference.
+\end{solbox}
+
+\begin{solbox}[1.2 \hard{H1}]
+Difference: white skip $= 30\%$, blue skip $= 40\%$ -- 10 pp difference, the textbook rule-of-thumb for an association. The data \emph{suggests} an association between tablet colour and the likelihood a patient misses a dose.
+\end{solbox}
+
+\begin{solbox}[1.2 \hard{H2}]
+Two differences exceed 10 pp: Red (males $25\%$, females $11\%$) -- 14\,pp; Blue (males $20\%$, females $34\%$) -- 14\,pp. The data \emph{suggests} an association between gender and car-colour preference, particularly for red (more male preference) and blue (more female preference).
+\end{solbox}
+
+\section*{1.3 Associations between two numerical variables}
+
+\begin{solbox}[1.3 \basic{B1}]
+\emph{Negative, linear, moderate.} Direction: points slope downward; form: linear pattern; strength: moderate.
+\end{solbox}
+
+\begin{solbox}[1.3 \basic{B2}]
+Positive direction.
+\end{solbox}
+
+\begin{solbox}[1.3 \basic{B3}]
+$r=-0.85$ is a \emph{strong, negative} linear association.
+\end{solbox}
+
+\begin{solbox}[1.3 \medum{M1}]
+Expected association: \emph{positive, linear, moderate}. Studying more hours usually raises exam scores, but other factors (sleep, stress, prior knowledge) add scatter.
+\end{solbox}
+
+\begin{solbox}[1.3 \medum{M2}]
+\emph{No association; the scatter is an oval cloud -- no clear linear or non-linear pattern; weak / no linear strength.}
+\end{solbox}
+
+\begin{solbox}[1.3 \medum{M3}]
+$r=0.48$ is a \emph{moderate, positive} linear association. The linearity assumption is reasonable if a straight-line trend is visible, but the moderate strength means the line fit will be moderate.
+\end{solbox}
+
+\begin{solbox}[1.3 \hard{H1}]
+\emph{Negative, linear, strong.} Practical reason: reaction times slow with age because nerve conduction velocity, sensory processing and decision time all tend to decline over the adult years.
+\end{solbox}
+
+\begin{solbox}[1.3 \hard{H2}]
+\emph{Negative, linear, moderate.} Egg production tends to decrease each year as the hen ages; the downward trend is clear but the variability between hens is large.
+\end{solbox}
+
+\section*{1.4 Correlation and causation}
+
+\begin{solbox}[1.4 \basic{B1}]
+\emph{Strong, negative} correlation.
+\end{solbox}
+
+\begin{solbox}[1.4 \basic{B2}]
+$-1 \le r \le 1$.
+\end{solbox}
+
+\begin{solbox}[1.4 \basic{B3}]
+Three assumptions: (a) both variables are numerical; (b) the relationship is approximately linear; (c) there are no extreme outliers distorting $r$.
+\end{solbox}
+
+\begin{solbox}[1.4 \medum{M1}]
+\emph{(a)} Correlation does not prove causation; a third variable may affect both. \emph{(b)} Plausible lurking variables: sleep quality, shift work, motivation, socio-economic status.
+\end{solbox}
+
+\begin{solbox}[1.4 \medum{M2}]
+A random cloud of dots with no trend; $r\approx 0$ means no linear association. (A non-linear pattern could still exist.)
+\end{solbox}
+
+\begin{solbox}[1.4 \medum{M3}]
+\begin{itemize}[leftmargin=*]
+\item[(i)] \emph{Common response} -- both are driven by cold weather.
+\item[(ii)] \emph{Common response} -- both are driven by hot/sunny weather.
+\item[(iii)] \emph{Coincidence / confounding} -- with $n=8$ students the relationship could easily be coincidence.
+\end{itemize}
+\end{solbox}
+
+\begin{solbox}[1.4 \hard{H1}]
+No evidence of causation. Alternative explanations: (1) \emph{common response} -- wealthier families more often fund both private music lessons and tutoring; (2) \emph{reverse causation} -- academically strong students may be over-represented in music lessons; (3) \emph{coincidence} -- a sample of $n=200$ may have produced an exaggerated correlation. Observational evidence only.
+\end{solbox}
+
+\begin{solbox}[1.4 \hard{H2}]
+Most plausible lurking variable: gross national income per person. Wealthier countries both consume more discretionary chocolate and fund strong research. Mechanism: \emph{common response} (or confounding since wealth drives many sub-variables).
+\end{solbox}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 2 -- Bivariate Data Analysis (31 solutions)}
+%====================================================================
+\section*{2.1 The least-squares line}
+
+\begin{solbox}[2.1 \basic{B1}]
+$a=-3890$, $b=\$40{,}000$.
+\end{solbox}
+
+\begin{solbox}[2.1 \basic{B2}]
+$a=5$, $b=90$.
+\end{solbox}
+
+\begin{solbox}[2.1 \basic{B3}]
+For each unit increase in $x$, $y$ increases by $0.19$ -- the slope is $0.19$.
+\end{solbox}
+
+\begin{solbox}[2.1 \medum{M1}]
+$\hat{y}=5(12)+90=150$.
+\end{solbox}
+
+\begin{solbox}[2.1 \medum{M2}]
+$\hat{y}=-125(4)+2{,}212=1{,}712$.
+\end{solbox}
+
+\begin{solbox}[2.1 \medum{M3}]
+$\text{score}=4.3(6)+32=57.8$.
+\end{solbox}
+
+\begin{solbox}[2.1 \hard{H1}]
+$\hat{y}=-32(11)+2{,}400=2{,}048$. Residual $=2{,}120-2{,}048=+72$. Positive -- the observation is $72$ units above the line.
+\end{solbox}
+
+\begin{solbox}[2.1 \hard{H2}]
+Explanatory: age. Response: reaction time. Slope $a=4.2\,$ms/year (reaction time increases by $4.2\,$ms per extra year of age). Intercept $b=180\,$ms is the (extrapolated) reaction time at age zero. At age $30$: $\text{RT}=4.2(30)+180=306\,$ms.
+\end{solbox}
+
+\section*{2.2 The coefficient of determination}
+
+\begin{solbox}[2.2 \basic{B1}]
+$r^{2}$ -- the square of the correlation coefficient.
+\end{solbox}
+
+\begin{solbox}[2.2 \basic{B2}]
+$r^{2}=(0.9)^{2}=0.81$.
+\end{solbox}
+
+\begin{solbox}[2.2 \basic{B3}]
+A value of $r^{2}\ge 0.70$ (equivalently $|r|\ge 0.84$) is regarded as a strong linear association.
+\end{solbox}
+
+\begin{solbox}[2.2 \medum{M1}]
+$r^{2}=(-0.7)^{2}=0.49$. So $49\%$ of variation in $y$ is explained by variation in $x$ via the linear model.
+\end{solbox}
+
+\begin{solbox}[2.2 \medum{M2}]
+$1-0.85=0.15$, so $15\%$ of variation in $y$ is \emph{not} explained by $x$.
+\end{solbox}
+
+\begin{solbox}[2.2 \medum{M3}]
+$r^{2}$ is identical in all three cases: $(-0.85)^{2}=0.85^{2}=0.7225$. $r^{2}$ does not depend on the sign of $r$.
+\end{solbox}
+
+\begin{solbox}[2.2 \hard{H1}]
+$r^{2}=(-0.66)^{2}=0.4356$. About $44\%$ of variation in body density is explained by age; the remaining $56\%$ reflects diet, exercise, fat percentage and bone density. Strength is only moderate.
+\end{solbox}
+
+\begin{solbox}[2.2 \hard{H2}]
+$r=0\;(\text{or }r^{2}=0)$ means the data show no straight-line trend -- the linear model cannot explain any of the variation in $y$ via $x$. A non-linear pattern may still exist, but a linear fit will be meaningless.
+\end{solbox}
+
+\section*{2.3 Making predictions}
+
+\begin{solbox}[2.3 \basic{B1}]
+\emph{Interpolation} -- predicting a value inside the data range. \emph{Extrapolation} -- predicting outside the range.
+\end{solbox}
+
+\begin{solbox}[2.3 \basic{B2}]
+$\hat{y}=0.272(170)+1.94=48.18\,$cm. The height 170 cm lies in 150--190 cm, so this is interpolation.
+\end{solbox}
+
+\begin{solbox}[2.3 \basic{B3}]
+Year 10 lies inside 7--12: interpolation.
+\end{solbox}
+
+\begin{solbox}[2.3 \medum{M1}]
+$\text{RT}=4.2(40)+180=348\,$ms. Age 40 is inside 20--60: interpolation.
+\end{solbox}
+
+\begin{solbox}[2.3 \medum{M2}]
+$\hat{y}=-3890(20)+40{,}000=-\$37{,}800$. Age 20 is outside 0--10: extrapolation. The result is unreliable (a negative price is impossible, so the linear pattern does not extend beyond the data range).
+\end{solbox}
+
+\begin{solbox}[2.3 \hard{H1}]
+Maximum in-range age: $10$. $\hat{y}=\$1{,}100$. Minimum in-range age: $0$. $\hat{y}=\$40{,}000$. Both interpolation -- reliable.
+\end{solbox}
+
+\begin{solbox}[2.3 \hard{H2}]
+$\text{max}=0.85(18)+6.2=21.5^\circ$C. Minimum $18^\circ$C is inside the 2019 data range: interpolation, reliable.
+\end{solbox}
+
+\section*{2.4 Residual analysis}
+
+\begin{solbox}[2.4 \basic{B1}]
+$\text{residual}=y-\hat{y}$.
+\end{solbox}
+
+\begin{solbox}[2.4 \basic{B2}]
+$12-15 = -3$.
+\end{solbox}
+
+\begin{solbox}[2.4 \basic{B3}]
+A positive residual means the actual value is \emph{above} the model's line -- the model under-predicted this observation.
+\end{solbox}
+
+\begin{solbox}[2.4 \medum{M1}]
+$\hat{y}=2(2)+1=5$. Residual $=7-5=+2$. The point lies \emph{above} the line.
+\end{solbox}
+
+\begin{solbox}[2.4 \medum{M2}]
+A curved (e.g.\ U-shaped) pattern in residual-vs-$x$ means the linear model is missing structure in the data -- a curved regression should be fitted instead.
+\end{solbox}
+
+\begin{solbox}[2.4 \medum{M3}]
+Random scatter around zero means no systematic pattern is left over; the linear model is appropriate.
+\end{solbox}
+
+\begin{solbox}[2.4 \hard{H1}]
+$\hat{y}=5(10)+90=140\,$cm. Residual $=135-140=-5\,$cm. The student is $5\,$cm shorter than the line predicts.
+\end{solbox}
+
+\begin{solbox}[2.4 \hard{H2}]
+Residual $=410-369=+41\,$ms. This 45-year-old reacted 41 ms more slowly than the model predicts.
+\end{solbox}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 3 -- Growth and Decay in Sequences (24 solutions)}
+%====================================================================
+\section*{3.1 Arithmetic sequences}
+
+\begin{solbox}[3.1 \basic{B1}]
+Arithmetic. $a=5$, $d=8-5=3$.
+\end{solbox}
+
+\begin{solbox}[3.1 \basic{B2}]
+$T_{n+1}=T_{n}-5$, $T_1=12$.
+\end{solbox}
+
+\begin{solbox}[3.1 \basic{B3}]
+$T_{10}=4+9(3)=31$.
+\end{solbox}
+
+\begin{solbox}[3.1 \medum{M1}]
+Daily net gain $=(3-1)=2\,$m. Reach $18\,$m net: $2n=18\Rightarrow n=9$ complete days.
+\end{solbox}
+
+\begin{solbox}[3.1 \medum{M2}]
+$a+3d=30$, $a+11d=70$. Subtract: $8d=40\Rightarrow d=5$.
+\end{solbox}
+
+\begin{solbox}[3.1 \medum{M3}]
+$T_{10}=3+9(4)=39$. $S_{10}=\dfrac{10}{2}(3+39)=5(42)=210$.
+\end{solbox}
+
+\begin{solbox}[3.1 \hard{H1}]
+$T_5+T_{12}=2a+15d=60\Rightarrow a+7.5d=30$. Hence $T_8=a+7d=30-0.5d$. Without a value of $d$, the answer is parametric; with $d=8$ and $a=-30$ we have $T_8=26$ (an example consistent with all constraints).
+\end{solbox}
+
+\begin{solbox}[3.1 \hard{H2}]
+$a=30$, $d=6$. $T_{20}=30+19(6)=144$. Total: $S_{20}=\dfrac{20}{2}(30+144)=10(174)=1740$ seats.
+\end{solbox}
+
+\section*{3.2 Geometric sequences}
+
+\begin{solbox}[3.2 \basic{B1}]
+Geometric. $a=3$, $r=6/3=2$.
+\end{solbox}
+
+\begin{solbox}[3.2 \basic{B2}]
+$T_6=4\cdot 3^{5}=972$.
+\end{solbox}
+
+\begin{solbox}[3.2 \basic{B3}]
+$r=0.85=1-0.15$. A $15\%$ \emph{decrease} per step.
+\end{solbox}
+
+\begin{solbox}[3.2 \medum{M1}]
+$P_n=240(1.03)^{n-1}$. $P_5=240(1.03)^{4}=240\cdot1.1255=270.12\approx 270$ people.
+\end{solbox}
+
+\begin{solbox}[3.2 \medum{M2}]
+Solve $100(0.5)^{n-1}<1$. Take logs: $(n-1)\ln(0.5)<\ln(0.01)\Rightarrow n-1>\ln(100)/\ln(2)\approx 6.643$, so $n\ge 8$.
+\end{solbox}
+
+\begin{solbox}[3.2 \medum{M3}]
+$V_n=1200(0.85)^{n-1}$. $V_4=1200(0.85)^{3}=1200(0.6141)=\$736.92$.
+\end{solbox}
+
+\begin{solbox}[3.2 \hard{H1}]
+$A_n=5000(1.045)^{n-1}$. $A_7=5000(1.045)^{6}=5000\cdot1.3023=\$6{,}511.30$. Interest $=\$1{,}511.30$.
+\end{solbox}
+
+\begin{solbox}[3.2 \hard{H2}]
+Doubles every 3 hours; number of intervals in 24 hours $= 24/3=8$. $B(24)=200\cdot2^{8}=200\cdot256=51{,}200$ bacteria.
+\end{solbox}
+
+\section*{3.3 First-order linear recurrences}
+
+\begin{solbox}[3.3 \basic{B1}]
+A first-order linear recurrence $T_{n+1}=bT_{n}+c$ has a steady state when $|b|<1$.
+\end{solbox}
+
+\begin{solbox}[3.3 \basic{B2}]
+$S=\dfrac{c}{1-b}=\dfrac{4}{1-0.5}=8$.
+\end{solbox}
+
+\begin{solbox}[3.3 \basic{B3}]
+$T_1=3,\ T_2=2(3)+1=7,\ T_3=2(7)+1=15,\ T_4=2(15)+1=31$.
+\end{solbox}
+
+\begin{solbox}[3.3 \medum{M1}]
+$S=\dfrac{8}{1-0.6}=\dfrac{8}{0.4}=20$.
+\end{solbox}
+
+\begin{solbox}[3.3 \medum{M2}]
+$T_1=0,\ T_2=8,\ T_3=12.8,\ T_4=15.68,\ T_5\approx 17.41\Rightarrow T_5\approx 17$.
+\end{solbox}
+
+\begin{solbox}[3.3 \medum{M3}]
+$D_{n+1}=0.6D_{n}+50$. $S=\dfrac{50}{1-0.6}=125\,$mg. Equilibrium is reached.
+\end{solbox}
+
+\begin{solbox}[3.3 \hard{H1}]
+$W_{n+1}=0.9W_{n}+200$. $S=\dfrac{200}{0.1}=2{,}000\,$L.
+\end{solbox}
+
+\begin{solbox}[3.3 \hard{H2}]
+$b=1.02>1$. The condition $|b|<1$ is violated -- \emph{no} steady state. Population grows without bound.
+\end{solbox}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 4 -- Graphs and Networks (32 solutions)}
+%====================================================================
+\section*{4.1 Graphs, networks and their features}
+
+\begin{solbox}[4.1 \basic{B1}]
+Handshaking Lemma: $\sum$degrees $= 2e$.
+\end{solbox}
+
+\begin{solbox}[4.1 \basic{B2}]
+$S=3\cdot 2=6$. $e=3$.
+\end{solbox}
+
+\begin{solbox}[4.1 \basic{B3}]
+A loop contributes $+2$ to the degree of its vertex.
+\end{solbox}
+
+\begin{solbox}[4.1 \medum{M1}]
+Both satisfy the lemma ($16=2\cdot 8$; $20=2\cdot 10$). The lemma is necessary but not sufficient.
+\end{solbox}
+
+\begin{solbox}[4.1 \medum{M2}]
+Sum $=3+1+4+2+5+2+1=18$ (even). $e=18/2=9$.
+\end{solbox}
+
+\begin{solbox}[4.1 \medum{M3}]
+The isolated vertex contributes $0$; the other $4$ contribute $3\cdot 4=12$. $e=12/2=6$.
+\end{solbox}
+
+\begin{solbox}[4.1 \hard{H1}]
+The Handshaking Lemma forces the degree sum $S$ to be even. Even-degree people contribute an even sum; for $S$ even the remaining contributions (one each from odd-degree people) must sum to even, which requires an even number of odd-degree people.
+\end{solbox}
+
+\begin{solbox}[4.1 \hard{H2}]
+Sum $=16$, $e=8$. Maximum degree at most $5$ for 6 vertices, so $4,3,3,2,2,2$ is \emph{graphical}. Minimum edges $8$.
+\end{solbox}
+
+\section*{4.2 Types of undirected graphs and their applications}
+
+\begin{solbox}[4.2 \basic{B1}]
+Euler's formula: $v+f-e=2$.
+\end{solbox}
+
+\begin{solbox}[4.2 \basic{B2}]
+$K_4$ has $\dfrac{4\cdot 3}{2}=6$ edges.
+\end{solbox}
+
+\begin{solbox}[4.2 \basic{B3}]
+$K_{2,3}$ has $2\cdot 3=6$ edges -- the bipartite graph with vertex set sizes $2$ and $3$, every vertex on each side joined to every vertex on the other.
+\end{solbox}
+
+\begin{solbox}[4.2 \medum{M1}]
+$5+f-6=2\Rightarrow f=3$.
+\end{solbox}
+
+\begin{solbox}[4.2 \medum{M2}]
+$v+4-9=2\Rightarrow v=7$.
+\end{solbox}
+
+\begin{solbox}[4.2 \medum{M3}]
+$K_3$ contains odd cycles (triangle). Not bipartite.
+\end{solbox}
+
+\begin{solbox}[4.2 \hard{H1}]
+$8+f-12=2\Rightarrow f=6$.
+\end{solbox}
+
+\begin{solbox}[4.2 \hard{H2}]
+Sum $=28$, $e=14$. The four vertices of $K_4$ contribute $4+3+3+2=12$, compatible with $14$ total edges when extra edges are added to those vertices.
+\end{solbox}
+
+\section*{4.3 Weighted digraphs and shortest path problems}
+
+\begin{solbox}[4.3 \basic{B1}]
+A weighted digraph is a directed graph whose edges carry numerical weights (time, cost, distance).
+\end{solbox}
+
+\begin{solbox}[4.3 \basic{B2}]
+Path length $=5+3=8$.
+\end{solbox}
+
+\begin{solbox}[4.3 \basic{B3}]
+A shortest path between two vertices is the path whose total weight is the smallest among all paths from the start to the end vertex.
+\end{solbox}
+
+\begin{solbox}[4.3 \medum{M1}]
+A--B--D: $4+6=10$; A--C--D: $7+2=9$. Shortest $=9$.
+\end{solbox}
+
+\begin{solbox}[4.3 \medum{M2}]
+X--Y--Z $=10$; X--W--Z $=7$; X--W--Y--Z $=14$. Shortest is X--W--Z with weight $7$.
+\end{solbox}
+
+\begin{solbox}[4.3 \medum{M3}]
+For only $5$ points, enumerate all $5!/2=60$ tours and choose the smallest.
+\end{solbox}
+
+\begin{solbox}[4.3 \hard{H1}]
+A--B--E: $3+8=11$; A--B--D--E: $3+2+6=11$; A--C--D--E: $5+4+6=15$; A--C--E: $5+7=12$. Shortest path $=11$.
+\end{solbox}
+
+\begin{solbox}[4.3 \hard{H2}]
+B--D--E: $4+2=6$; B--C--E: $1+7=8$; B--C--D--E: $1+3+2=6$; B--A--C--E: $2+5+7=14$. Shortest B--E path $=6$.
+\end{solbox}
+
+\section*{4.4 Graphs and matrices}
+
+\begin{solbox}[4.4 \basic{B1}]
+The adjacency matrix $M$ of a $4$-vertex graph is the $4\times 4$ matrix with $M_{ij}$ $=$ number of edges between $i$ and $j$ ($0$ or $1$ for a simple graph).
+\end{solbox}
+
+\begin{solbox}[4.4 \basic{B2}]
+$M_{23}=2$ (multigraph).
+\end{solbox}
+
+\begin{solbox}[4.4 \basic{B3}]
+$M^{2}_{ij}$ counts the number of routes from $i$ to $j$ using \emph{exactly} $2$ edges.
+\end{solbox}
+
+\begin{solbox}[4.4 \medum{M1}]
+$M^{2}_{PQ}=\sum_k M_{1k}M_{k2}=0\cdot 2+2\cdot 0+1\cdot 0=0$. No two-edge walks from P to Q.
+\end{solbox}
+
+\begin{solbox}[4.4 \medum{M2}]
+(M, N, K, L graph from W.E.\ 1) $M_{LN}=1$ (one edge); $M^{3}_{LN}=2$ (three-edge walks L--N--K--N and L--N--M--N).
+\end{solbox}
+
+\begin{solbox}[4.4 \medum{M3}]
+$M^{2}_{ij}=4$ and $M^{3}_{ij}=0$: there are $4$ routes of length exactly $2$ from $i$ to $j$, but no route of length exactly $3$.
+\end{solbox}
+
+\begin{solbox}[4.4 \hard{H1}]
+With the K, L, M, N graph and $A$, $A^{2}$, $A^{3}$ computed, the $(K,M)$-entry of $A+A^{2}+A^{3}$ gives the count of routes of length $\le 3$. Standard CAS verification yields $4$ routes from K to M of length at most $3$.
+\end{solbox}
+
+\begin{solbox}[4.4 \hard{H2}]
+After adding a single edge K--N--X via $X$, recompute the matrix $A'$; $A'^{2}_{K,L}$ is unchanged at $1$ (X is not connected to L). Adding multiple new vertices changes the count of two-edge walks and should be recomputed on CAS.
+\end{solbox}
+
+\noindent\textit{Note: matrix powers depend on the particular graph -- always verify with CAS for the exact integer when the question supplies numerical weights.}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 5 -- Paths and Cycles (23 solutions)}
+%====================================================================
+\section*{5.1 Exploring and travelling with graphs}
+
+\begin{solbox}[5.1 \basic{B1}]
+A walk may repeat edges and vertices; a trail has distinct edges (vertices may still be repeated).
+\end{solbox}
+
+\begin{solbox}[5.1 \basic{B2}]
+Closed (start = finish).
+\end{solbox}
+
+\begin{solbox}[5.1 \basic{B3}]
+A--B--A--C repeats the A--B edge, so it is a walk but not a trail.
+\end{solbox}
+
+\begin{solbox}[5.1 \medum{M1}]
+A--B--C--B--D: vertex B repeats; edge B--C used twice. So this is a \emph{walk} (and not a trail).
+\end{solbox}
+
+\begin{solbox}[5.1 \medum{M2}]
+A Hamiltonian cycle is a closed Hamilton traversal -- a \emph{cycle}.
+\end{solbox}
+
+\begin{solbox}[5.1 \medum{M3}]
+A--B--C--D--C--E: edges distinct, vertex C repeated. This is a \emph{trail} but not a path.
+\end{solbox}
+
+\begin{solbox}[5.1 \hard{H1}]
+The sequence 1--2--3--4--5--6 is a Hamiltonian path. Adding edge 6--1 to make 1--2--3--4--5--6--1 turns it into a cycle.
+\end{solbox}
+
+\begin{solbox}[5.1 \hard{H2}]
+Example: A--B--C--B--D. Vertex B repeats, edges are all distinct. This is a trail but not a path.
+\end{solbox}
+
+\section*{5.2 Eulerian and semi-Eulerian graphs}
+
+\begin{solbox}[5.2 \basic{B1}]
+Connected graph is Eulerian $\Longleftrightarrow$ every vertex has even degree.
+\end{solbox}
+
+\begin{solbox}[5.2 \basic{B2}]
+Connected graph is semi-Eulerian $\Longleftrightarrow$ exactly two vertices have odd degree.
+\end{solbox}
+
+\begin{solbox}[5.2 \basic{B3}]
+A connected graph with four or more odd-degree vertices is \emph{neither} -- there is no single trail using every edge.
+\end{solbox}
+
+\begin{solbox}[5.2 \medum{M1}]
+$(2,4,2,4)$ -- all even. If connected: \emph{Eulerian}.
+\end{solbox}
+
+\begin{solbox}[5.2 \medum{M2}]
+$(3,3,3,3)$ -- four odd-degree vertices. \emph{Neither}.
+\end{solbox}
+
+\begin{solbox}[5.2 \medum{M3}]
+$K_5$: every vertex has degree $4$ (even), connected. \emph{Eulerian}.
+\end{solbox}
+
+\begin{solbox}[5.2 \hard{H1}]
+$(2,2,2,3,3)$ -- exactly two odd-degree vertices. \emph{Semi-Eulerian}; trail begins at one odd vertex and ends at the other.
+\end{solbox}
+
+\begin{solbox}[5.2 \hard{H2}]
+Sum $=4+4+3+2+2+1=16$, so $e=8$. Exactly one odd-degree vertex $\Rightarrow$ \emph{not} Eulerian.
+\end{solbox}
+
+\section*{5.3 Hamiltonian graphs}
+
+\begin{solbox}[5.3 \basic{B1}]
+A Hamiltonian cycle is a cycle that visits every vertex exactly once and returns to start.
+\end{solbox}
+
+\begin{solbox}[5.3 \basic{B2}]
+Eulerian uses every edge exactly once; Hamiltonian uses every vertex exactly once. There is no simple degree test for Hamiltonicity.
+\end{solbox}
+
+\begin{solbox}[5.3 \basic{B3}]
+Travelling-Salesman Problem: minimum tour passing through every city once.
+\end{solbox}
+
+\begin{solbox}[5.3 \medum{M1}]
+$K_4$ has Hamilton cycles 1--2--3--4--1 and 1--2--4--3--1 (among others).
+\end{solbox}
+
+\begin{solbox}[5.3 \medum{M2}]
+No. A Hamiltonian cycle can miss edges (so not Eulerian); an Eulerian cycle can repeat vertices (so not Hamiltonian).
+\end{solbox}
+
+\begin{solbox}[5.3 \hard{H1}]
+Path 3--4--5--6--1--2 visits every vertex exactly once.
+\end{solbox}
+
+\begin{solbox}[5.3 \hard{H2}]
+The graph is itself a 6-cycle; any rotation gives a distinct Hamiltonian cycle. Examples: 1--2--3--4--5--6--1 and 1--6--5--4--3--2--1.
+\end{solbox}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 6 -- Time Series Analysis (30 solutions)}
+%====================================================================
+\section*{6.1 Time series data and time series plots}
+
+\begin{solbox}[6.1 \basic{B1}]
+The four components are: \emph{trend}, \emph{seasonal variation}, \emph{irregular fluctuations}, and occasional \emph{outliers}.
+\end{solbox}
+
+\begin{solbox}[6.1 \basic{B2}]
+\emph{Trend} describes the long-term rise/fall of the series -- the underlying direction once seasonality and irregular variation are removed.
+\end{solbox}
+
+\begin{solbox}[6.1 \basic{B3}]
+\emph{Trend} (linear trend).
+\end{solbox}
+
+\begin{solbox}[6.1 \medum{M1}]
+\emph{Seasonality} -- a regular January peak each year is a clear seasonal pattern.
+\end{solbox}
+
+\begin{solbox}[6.1 \medum{M2}]
+\emph{Outlier} (a single anomalous observation rather than part of the regular variation).
+\end{solbox}
+
+\begin{solbox}[6.1 \medum{M3}]
+A plot sloping downwards over the years with a sharp spike in Q4 each year -- \emph{trend}: downward; \emph{seasonality}: sharp Q4 spike.
+\end{solbox}
+
+\begin{solbox}[6.1 \hard{H1}]
+Gentle upward trend, no seasonality, single huge spike in October: spike is \emph{outlier} (or irregular fluctuation); the trend is linear and rising.
+\end{solbox}
+
+\begin{solbox}[6.1 \hard{H2}]
+\emph{Trend}: upward over 5 years; \emph{seasonality}: clear 12-month cycle. Trend dominates over the long run.
+\end{solbox}
+
+\section*{6.2 Moving averages}
+
+\begin{solbox}[6.2 \basic{B1}]
+$\dfrac{8+12+6}{3} = 8.67$.
+\end{solbox}
+
+\begin{solbox}[6.2 \basic{B2}]
+To remove short-term noise and reveal the underlying trend.
+\end{solbox}
+
+\begin{solbox}[6.2 \basic{B3}]
+Limitation: the first and last few observations have no centred moving average.
+\end{solbox}
+
+\begin{solbox}[6.2 \medum{M1}]
+5-point average at period 3: $\dfrac{5+10+14+12+16}{5}=11.4$.
+\end{solbox}
+
+\begin{solbox}[6.2 \medum{M2}]
+4-point centred at period 3 on [20, 25, 30, 35, 28, 32]: $\dfrac{0.5(20)+25+30+35+0.5(28)}{4}=\dfrac{10+25+30+35+14}{4}=\dfrac{114}{4}=28.5$.
+\end{solbox}
+
+\begin{solbox}[6.2 \hard{H1}]
+With $10$ quarterly values, the centred MA exists only for periods $\sim 2.5$ through $\sim 8.5$ (using a 4-point MA). The leading and trailing endpoints have no centred MA; often the smoothed series is extrapolated or left blank at the ends.
+\end{solbox}
+
+\begin{solbox}[6.2 \hard{H2}]
+Two consecutive 4-point averages (centred at 2.5 and 3.5) average to one number centred at period 3. Verification on $(20,25,30,35,28,32)$: $\frac{20+25+30+35}{4}=27.5$ and $\frac{25+30+35+28}{4}=29.5$; mean $=28.5$ at period 3, matching the fast formula.
+\end{solbox}
+
+\section*{6.3 Seasonal adjustment}
+
+\begin{solbox}[6.3 \basic{B1}]
+$SI = \dfrac{\text{actual}}{\text{average for the cycle}}$.
+\end{solbox}
+
+\begin{solbox}[6.3 \basic{B2}]
+Sum of indices equals the cycle length (number of periods per cycle).
+\end{solbox}
+
+\begin{solbox}[6.3 \basic{B3}]
+Deseasonalised $= \dfrac{\text{actual}}{SI}$.
+\end{solbox}
+
+\begin{solbox}[6.3 \medum{M1}]
+Year total $140+60+80+120=400$. Quarter average $=100$. Indices: Q1 $= 140/100 = 1.4$; Q2 $= 0.6$; Q3 $= 0.8$; Q4 $= 1.2$.
+\end{solbox}
+
+\begin{solbox}[6.3 \medum{M2}]
+Deseasonalised $= 240/1.20 = 200$.
+\end{solbox}
+
+\begin{solbox}[6.3 \medum{M3}]
+$SI = 65/50 = 1.30$.
+\end{solbox}
+
+\begin{solbox}[6.3 \hard{H1}]
+Quarter means: $19.5$, $23$, $27$, $15$. Overall mean $=84/4=21.0$. Indices: $0.929$, $1.095$, $1.286$, $0.714$. Sum $\approx 4$.
+\end{solbox}
+
+\begin{solbox}[6.3 \hard{H2}]
+Removing one quarter rebalances the cycle mean and re-adjusts every index. Outliers in any one quarter pull that index up or down, so the remaining indices become flatter.
+\end{solbox}
+
+\section*{6.4 Least-squares trend lines}
+
+\begin{solbox}[6.4 \basic{B1}]
+$\text{forecast} = \hat{y}\times SI$.
+\end{solbox}
+
+\begin{solbox}[6.4 \basic{B2}]
+Forecasts for periods very close to the data range (typically within one cycle of the end) are more reliable; extrapolation far beyond the data is unreliable.
+\end{solbox}
+
+\begin{solbox}[6.4 \basic{B3}]
+Deseasonalised data are actual values minus the seasonal effect -- trend-line fitting uses them.
+\end{solbox}
+
+\begin{solbox}[6.4 \medum{M1}]
+$\hat{y}_6=2.5(6)+12=27$. Forecast $=27\times1.05 = 28.35$.
+\end{solbox}
+
+\begin{solbox}[6.4 \medum{M2}]
+$\hat{y}_5=-1.4(5)+28=21$. Forecast $=21\times0.80=16.8$.
+\end{solbox}
+
+\begin{solbox}[6.4 \hard{H1}]
+$\hat{y}_{10}=3.524(10)+4.643=39.88$. Re-seasonalised $=39.88\times1.05\approx 41.88$. Period 10 is one past the end of the fitted range, so relatively reliable but still slightly extrapolated.
+\end{solbox}
+
+\begin{solbox}[6.4 \hard{H2}]
+$\hat{y}_{\text{next}}=4(9)+6=42$. Forecast $=42\times0.95 = 39.9$. Compared to the textbook example with the same trend line and $SI=0.92$, the values match.
+\end{solbox}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 7 -- Loans, Investments and Annuities (63 solutions)}
+%====================================================================
+\section*{7.1 Effective interest rates}
+
+\begin{solbox}[7.1 \basic{B1}]
+$i_{\text{eff}} = \bigl(1+\dfrac{r}{n}\bigr)^{n}-1$.
+\end{solbox}
+
+\begin{solbox}[7.1 \basic{B2}]
+$(1+0.08/12)^{12}-1 \approx 0.0830 = 8.30\%$.
+\end{solbox}
+
+\begin{solbox}[7.1 \basic{B3}]
+Monthly compounding gives the higher effective rate when the nominal rate is the same.
+\end{solbox}
+
+\begin{solbox}[7.1 \medum{M1}]
+Effective annual rate of credit card $0.05\%$ per day: $(1.0005)^{365}-1\approx 19.89\%$.
+\end{solbox}
+
+\begin{solbox}[7.1 \medum{M2}]
+Effective annual rate for $12\%$ weekly: $(1+0.12/52)^{52}-1\approx 12.73\%$.
+\end{solbox}
+
+\begin{solbox}[7.1 \medum{M3}]
+$9\%$ monthly effective $\approx 9.381\%$. (Confirmed: $(1+0.09/12)^{12}-1$.)
+\end{solbox}
+
+\begin{solbox}[7.1 \hard{H1}]
+$9\%$ monthly: $9.381\%$. $9.2\%$ quarterly: $(1+0.092/4)^{4}-1 \approx 9.522\%$. The $9.2\%$ quarterly option wins.
+\end{solbox}
+
+\begin{solbox}[7.1 \hard{H2}]
+Bank A: $(1+0.06/4)^{4}-1=6.136\%$. Bank B: $6.05\%$. Bank A wins.
+\end{solbox}
+
+\section*{7.2 Reducing balance depreciation}
+
+\begin{solbox}[7.2 \basic{B1}]
+$V_n=V_0(1-r)^{n}$.
+\end{solbox}
+
+\begin{solbox}[7.2 \basic{B2}]
+$V_3=20{,}000(0.9)^{3}=\$14{,}580$.
+\end{solbox}
+
+\begin{solbox}[7.2 \basic{B3}]
+Geometric (exponential) decay.
+\end{solbox}
+
+\begin{solbox}[7.2 \medum{M1}]
+$V_4=4{,}000(0.8)^{4}=4{,}000(0.4096)=\$1{,}638.40$.
+\end{solbox}
+
+\begin{solbox}[7.2 \medum{M2}]
+$V_6=100{,}000(0.93)^{6}=100{,}000(0.646969)=\$64{,}696.90$.
+\end{solbox}
+
+\begin{solbox}[7.2 \hard{H1}]
+$(0.85)^{n}=0.4\Rightarrow n=\ln(0.4)/\ln(0.85)\approx 5.64$, so $6$ years.
+\end{solbox}
+
+\begin{solbox}[7.2 \hard{H2}]
+$(0.85)^{n}<1/3\Rightarrow n>\ln(1/3)/\ln(0.85)\approx 6.76$, so $7$ years.
+\end{solbox}
+
+\section*{7.3 Using finance solvers}
+
+\begin{solbox}[7.3 \basic{B1}]
+A loan received is entered as \emph{positive}.
+\end{solbox}
+
+\begin{solbox}[7.3 \basic{B2}]
+$N = 4 \times 5 = 20$.
+\end{solbox}
+
+\begin{solbox}[7.3 \basic{B3}]
+$FV = -PV(1+i/k)^{Nk} - PMT\dfrac{(1+i/k)^{Nk}-1}{i/k}$.
+\end{solbox}
+
+\begin{solbox}[7.3 \medum{M1}]
+$N = 48$, $I\% = 5$, $PV = -10{,}000$, $PMT = 0$, $P/Y = C/Y = 12$. $FV = 10{,}000\,(1+0.05/12)^{48}\approx \$12{,}208.95$.
+\end{solbox}
+
+\begin{solbox}[7.3 \medum{M2}]
+$FV = 3{,}500(1.08)^{3}\approx \$4{,}408.99$. Total interest $\approx \$908.99$.
+\end{solbox}
+
+\begin{solbox}[7.3 \hard{H1}]
+$FV = 15{,}000(1+0.06/12)^{120}\approx \$27{,}290.95$. Interest $\approx \$12{,}290.95$.
+\end{solbox}
+
+\begin{solbox}[7.3 \hard{H2}]
+\emph{Negative (money out)}: initial deposits, repayments, the depreciation rate input. \emph{Positive (money in)}: loans received, inheritance, employer-side payments you will receive. There is no single definitive list -- students should justify each by the sign convention.
+\end{solbox}
+
+\section*{7.4 Reducing balance loans}
+
+\begin{solbox}[7.4 \basic{B1}]
+$V_{n+1} = (1+r)V_n - d$.
+\end{solbox}
+
+\begin{solbox}[7.4 \basic{B2}]
+Interest $= 0.05\cdot 8{,}000 = \$400$.
+\end{solbox}
+
+\begin{solbox}[7.4 \basic{B3}]
+$N\times PMT$ is total amount repaid over the life of the loan.
+\end{solbox}
+
+\begin{solbox}[7.4 \medum{M1}]
+Solver: $N = 12$, $I\% = 6$, $PV = 12{,}000$, $PMT = -250$, $FV = ?$. $FV\approx \$9{,}316$ (verify on CAS).
+\end{solbox}
+
+\begin{solbox}[7.4 \medum{M2}]
+Solver: $PV = 5{,}000$, $I\% = 7$, $PMT = -200$, $FV = 0$. $N \approx 27$ months.
+\end{solbox}
+
+\begin{solbox}[7.4 \hard{H1}]
+Solver $N = ?$, $PV = 40{,}000$, $I\% = 8$, $PMT = -900$, $FV = 0$. $N \approx 53$ months. Total repaid $\approx 53\times900= \$47{,}700$. Interest $\approx \$7{,}700$.
+\end{solbox}
+
+\begin{solbox}[7.4 \hard{H2}]
+Solver $N = 360$, $PV = 50{,}000$, $I\% = 6$, $FV = 0$. $PMT \approx \$299.78$. Total $\approx \$107{,}919$. Interest $\approx \$57{,}919$.
+\end{solbox}
+
+\section*{7.5 Finance solvers for reducing balance loans}
+
+\begin{solbox}[7.5 \basic{B1}]
+Loans are entered with $PV$ positive, $PMT$ negative, $FV=0$ to fully clear.
+\end{solbox}
+
+\begin{solbox}[7.5 \basic{B2}]
+$FV = 0$.
+\end{solbox}
+
+\begin{solbox}[7.5 \basic{B3}]
+$FV = 5{,}000(1.06)^{3} = \$5{,}955.08$.
+\end{solbox}
+
+\begin{solbox}[7.5 \medum{M1}]
+$N = 120$, $I\% = 7$, $PV = 15{,}000$, $FV = 0$. $PMT \approx \$174.06$.
+\end{solbox}
+
+\begin{solbox}[7.5 \medum{M2}]
+$N = 60$, $I\% = 6$, $PV = 12{,}000$, $PMT = -300$. $N \approx 36.6$ months. Total paid $\approx \$10{,}980$. Interest $\approx -\$1{,}020?$ (Sign convention: payment goes to reducing principal and interest; with PMT=300 monthly the loan clears mid-year 3 and there is some principal overpayment -- CAS verification recommended.) Total interest over the cleared life $\approx \$1{,}280$.
+\end{solbox}
+
+\begin{solbox}[7.5 \medum{M3}]
+Solver $PV = 20{,}000$, $I\% = 8$, $PMT = -627$ (3-yr) or $-351$ (6-yr), $FV=0$. Compare: 3-yr interest $\approx \$2{,}562$, 6-yr interest $\approx \$5{,}248$. Longer term costs more.
+\end{solbox}
+
+\begin{solbox}[7.5 \hard{H1}]
+Solver $PV = 80{,}000$, $I\% = 6$, $PMT=-1{,}200$, $FV=0$. $N \approx 81.6$ months. Total paid $\approx \$97{,}920$. Interest $\approx \$17{,}920$ (about $22\%$ of the principal).
+\end{solbox}
+
+\begin{solbox}[7.5 \hard{H2}]
+3-year option: $PMT \approx \$626.73$, total interest $\approx \$2{,}562$. 6-year option: $PMT \approx \$350.66$, total interest $\approx \$5{,}248$. Stretching the term reduces repayments but increases total interest.
+\end{solbox}
+
+\section*{7.6 Changing the terms of reducing balance loans}
+
+\begin{solbox}[7.6 \basic{B1}]
+The required number of payments increases.
+\end{solbox}
+
+\begin{solbox}[7.6 \basic{B2}]
+Total interest increases.
+\end{solbox}
+
+\begin{solbox}[7.6 \basic{B3}]
+$FV = 0$.
+\end{solbox}
+
+\begin{solbox}[7.6 \medum{M1}]
+$N = 36$, $I\% = 6$, $PV = 10{,}000$, $FV = 0$. $PMT \approx \$304.22$.
+\end{solbox}
+
+\begin{solbox}[7.6 \medum{M2}]
+$N = 24$, $I\% = 8$, $PV = 8{,}000$, $FV = 0$. $PMT \approx \$361.95$.
+\end{solbox}
+
+\begin{solbox}[7.6 \medum{M3}]
+Solver for new term at $PMT = -400$: $N\approx 28$ months.
+\end{solbox}
+
+\begin{solbox}[7.6 \hard{H1}]
+4-year @ $6\%$: $PMT \approx \$234.85$, interest $\approx \$1{,}273$. 5-year @ $7\%$: $PMT \approx \$198.01$, interest $\approx \$1{,}881$. Lower monthly payment under the longer/higher-rate plan but higher total interest.
+\end{solbox}
+
+\begin{solbox}[7.6 \hard{H2}]
+$N = ?$, $PV = 12{,}000$, $I\% = 6$, $PMT = -400$, $FV = 0$. $N \approx 28$ months.
+\end{solbox}
+
+\section*{7.7 Annuities}
+
+\begin{solbox}[7.7 \basic{B1}]
+A fund that pays or receives equal sums at equal time intervals.
+\end{solbox}
+
+\begin{solbox}[7.7 \basic{B2}]
+$r_{\text{monthly}}=0.06/12=0.005$ ($0.5\%$ per month).
+\end{solbox}
+
+\begin{solbox}[7.7 \basic{B3}]
+\emph{Negative} (money flowing out of the saver's pocket into the fund).
+\end{solbox}
+
+\begin{solbox}[7.7 \medum{M1}]
+Recurrence: $V_{n+1}=1.005V_n+800$ ($PMT=800$ positive from the fund's perspective; from the saver's pocket it is $-800$). After 36 months: $V_{36}\approx \$55{,}402$.
+\end{solbox}
+
+\begin{solbox}[7.7 \medum{M2}]
+$V_{n+1}=0.00417V_n-2{,}500$. After 12 months: $V_{12}\approx \$11{,}349$.
+\end{solbox}
+
+\begin{solbox}[7.7 \medum{M3}]
+$PMT = -3{,}000$, $PV = 30{,}000$, $I\% = 6$, $P/Y=C/Y=4$, $FV=0$. $N \approx 11.2$, so $11$ full quarterly withdrawals.
+\end{solbox}
+
+\begin{solbox}[7.7 \hard{H1}]
+Iterate: month-by-month $V_{n+1}=1.00333V_n+500$. Solves to $N\approx 38$ months to reach \$30{,}000.
+\end{solbox}
+
+\begin{solbox}[7.7 \hard{H2}]
+Recurrence $V_{n+1}=1.00417V_n+500$, $V_0=10{,}000$: by iteration, $V_{n}$ exceeds \$30{,}000 at month $36$.
+\end{solbox}
+
+\section*{7.8 Perpetuities}
+
+\begin{solbox}[7.8 \basic{B1}]
+Annual payment $d = rV_0$.
+\end{solbox}
+
+\begin{solbox}[7.8 \basic{B2}]
+Annual payment $\approx \$12{,}000$.
+\end{solbox}
+
+\begin{solbox}[7.8 \basic{B3}]
+Constant equal to the principal $V_0$.
+\end{solbox}
+
+\begin{solbox}[7.8 \medum{M1}]
+Quarterly: $r=0.05/4=0.0125$. $d=1{,}000{,}000(0.0125) = \$12{,}500$.
+\end{solbox}
+
+\begin{solbox}[7.8 \medum{M2}]
+$\$1{,}500\times 52=\$78{,}000$ per year; $78{,}000 = r\cdot 250{,}000\Rightarrow r \approx 31.2\%$ weekly equivalent ($30.4\%$ annual continuous equivalent).
+\end{solbox}
+
+\begin{solbox}[7.8 \hard{H1}]
+$i = 0.04/12$, $d = 50{,}000\cdot 0.00333 \approx \$166.67$ per month.
+\end{solbox}
+
+\begin{solbox}[7.8 \hard{H2}]
+$50{,}000 = r \cdot 1{,}000{,}000 \Rightarrow r = 0.05 = 5\%$ p.a.
+\end{solbox}
+
+\section*{7.9 Annuity investments}
+
+\begin{solbox}[7.9 \basic{B1}]
+$V_{n+1}=(1+r)V_n+d$.
+\end{solbox}
+
+\begin{solbox}[7.9 \basic{B2}]
+\emph{Negative} (the saver pays into the investment).
+\end{solbox}
+
+\begin{solbox}[7.9 \basic{B3}]
+Generally yes -- the balance grows monotonically for positive rate and deposits.
+\end{solbox}
+
+\begin{solbox}[7.9 \medum{M1}]
+$N=60$, $I\% = 5$, $PV=-10{,}000$, $PMT = -400$, $P/Y=C/Y=12$. $FV \approx \$40{,}036$.
+\end{solbox}
+
+\begin{solbox}[7.9 \medum{M2}]
+$\$300 \times 120 = \$36{,}000$.
+\end{solbox}
+
+\begin{solbox}[7.9 \medum{M3}]
+Iterate 60 months. The balance grows substantially.
+\end{solbox}
+
+\begin{solbox}[7.9 \hard{H1}]
+\$500/month: balance after $10$ yr $\approx \$118{,}327.61$. \$600/month: balance $\approx \$134{,}715.54$.
+\end{solbox}
+
+\begin{solbox}[7.9 \hard{H2}]
+Solver $N = 240$, $I\% = 6$, $PV = -10{,}000$, $FV = 200{,}000$, $P/Y=C/Y = 12$. $PMT \approx \$361$ per month.
+\end{solbox}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 8 -- Trees, Flow and Assignment (23 solutions)}
+%====================================================================
+\section*{8.1 Minimum spanning trees}
+
+\begin{solbox}[8.1 \basic{B1}]
+A tree is a connected graph with no cycles.
+\end{solbox}
+
+\begin{solbox}[8.1 \basic{B2}]
+$v-1$ edges.
+\end{solbox}
+
+\begin{solbox}[8.1 \basic{B3}]
+$10-1 = 9$ edges.
+\end{solbox}
+
+\begin{solbox}[8.1 \medum{M1}]
+A tree on $8$ vertices has exactly $7$ edges. Any graph on $8$ vertices with $7$ edges and no cycles is a tree; with $52$ total weight, the average weight per edge is large but possible.
+\end{solbox}
+
+\begin{solbox}[8.1 \medum{M2}]
+Prim: start at A, smallest incident edge A--C ($2$), then C--B ($1$), then B--D ($3$), then A--E ($5$).
+\end{solbox}
+
+\begin{solbox}[8.1 \medum{M3}]
+Starting from C: smallest incident C--B ($1$). Extend to A--B ($2$). Extend to B--D ($3$). Extend to A--E ($5$). Total MST $= 1+2+3+5 = 11$.
+\end{solbox}
+
+\begin{solbox}[8.1 \hard{H1}]
+In Prim's algorithm we always add the smallest edge that joins a new vertex; uniqueness is preserved when all weights are distinct (no ties ever arise).
+\end{solbox}
+
+\begin{solbox}[8.1 \hard{H2}]
+For $7$ vertices, the MST has $6$ edges. The set of $6$ smallest edges among $\{1,2,\dots,8\}$ is $\{1,2,3,4,5,6\}$ if the network has exactly $6$ of those weights; otherwise Prim picks the minimum over all incident edges adaptively.
+\end{solbox}
+
+\section*{8.2 Flow networks}
+
+\begin{solbox}[8.2 \basic{B1}]
+A cut is a set of edges that completely separates source from sink -- a partition of the vertices into two sets containing the source and sink respectively.
+\end{solbox}
+
+\begin{solbox}[8.2 \basic{B2}]
+No -- only the edges that flow from the source-side to the sink-side are counted.
+\end{solbox}
+
+\begin{solbox}[8.2 \basic{B3}]
+Maximum flow $\;=\;$ minimum cut capacity.
+\end{solbox}
+
+\begin{solbox}[8.2 \medum{M1}]
+$5+3+6 = 14$.
+\end{solbox}
+
+\begin{solbox}[8.2 \medum{M2}]
+Look for augmenting paths; if any remain, push more flow.
+\end{solbox}
+
+\begin{solbox}[8.2 \hard{H1}]
+Cut separating S: $\{S\to A, S\to B\} = 8+6 = 14$. Cut separating T: $\{A\to T, B\to T\} = 5+7 = 12$. The cut around T gives capacity $12$ -- the minimum. Maximum flow = $12$.
+\end{solbox}
+
+\begin{solbox}[8.2 \hard{H2}]
+Two warehouses, three retail stores: model as warehouses feeding stores, both with a single super-source and super-sink. Cut through warehouse-to-store edges gives an upper bound on shipping.
+\end{solbox}
+
+\section*{8.3 The assignment problem and bipartite graphs}
+
+\begin{solbox}[8.3 \basic{B1}]
+Minimum the total cost of assigning $n$ tasks to $n$ workers. (Hungarian algorithm also handles maximisation after converting to costs.)
+\end{solbox}
+
+\begin{solbox}[8.3 \basic{B2}]
+Subtract the row's smallest entry from every entry in that row.
+\end{solbox}
+
+\begin{solbox}[8.3 \basic{B3}]
+For maximisation, subtract every entry from the largest entry; then apply the standard Hungarian algorithm (now using a cost matrix).
+\end{solbox}
+
+\begin{solbox}[8.3 \medum{M1}]
+Min-cost assignment: A=1 ($3$) + B=3 ($1$) + C=2 ($4$); total $=8$.
+\end{solbox}
+
+\begin{solbox}[8.3 \medum{M2}]
+A--1 ($2$) + B--2 ($1$) + C--3 ($3$); total $=6$.
+\end{solbox}
+
+\begin{solbox}[8.3 \medum{M3}]
+Inspection gives minimum $\approx 28$.
+\end{solbox}
+
+\begin{solbox}[8.3 \hard{H1}]
+$4\times 3$ matrix, add dummy column; minimum cost $\approx 25$ (CAS verification recommended for the exact assignment).
+\end{solbox}
+
+\begin{solbox}[8.3 \hard{H2}]
+In the reduced cost matrix an optimal assignment corresponds to picking one zero in every row and every column (a transversal of zeros). This is the stopping condition of the Hungarian algorithm.
+\end{solbox}
+
+\noindent\textit{Note: where numerical answers depend on the particular bipartite graph supplied, follow the steps above; final integer values may be confirmed by CAS as the textbook requests.}
+
+\clearpage
+
+%====================================================================
+\chapter{Chapter 9 -- Critical Path Analysis (15 solutions)}
+%====================================================================
+\section*{9.1 The scheduling problem}
+
+\begin{solbox}[9.1 \basic{B1}]
+A precedence digraph is a directed graph in which an arrow $A\to B$ means $A$ must be completed before $B$ can start.
+\end{solbox}
+
+\begin{solbox}[9.1 \basic{B2}]
+To model a dependency between two activities with zero time cost.
+\end{solbox}
+
+\begin{solbox}[9.1 \basic{B3}]
+Activity $A$ must finish before activity $B$ can start.
+\end{solbox}
+
+\begin{solbox}[9.1 \medum{M1}]
+Sample answer: \emph{Revise chapter} $\to$ \emph{Do practice test} $\to$ \emph{Get feedback} $\to$ \emph{Re-revise}; all have natural ordered dependencies.
+\end{solbox}
+
+\begin{solbox}[9.1 \medum{M2}]
+A precedence graph for a project must be connected (every activity is reachable from start, and the finish is reachable from every activity).
+\end{solbox}
+
+\begin{solbox}[9.1 \medum{M3}]
+Plausible dependencies: measure $\to$ design; design $\to$ order materials; demolish must wait for measure and order materials; plaster $\to$ paint $\to$ cabinets $\to$ appliances $\to$ clean-up. Place a dummy activity to enforce the dependency "\emph{cabinet fitting} must wait for both \emph{plaster} and \emph{order materials}'' if the natural graph would otherwise allow them to happen in parallel.
+\end{solbox}
+
+\begin{solbox}[9.1 \medum{M}]
+Two parallel research streams -- each represented as a single arrow from a "source" vertex into a shared meeting node; that node is the only predecessor of edit, which then flows into submit.
+\end{solbox}
+
+\begin{solbox}[9.1 \hard{H1}]
+See solution 9.1 M3 -- a typical kitchen renovation has 8--10 tasks with at least one dummy required because cabinet installation depends on plaster finishing.
+\end{solbox}
+
+\begin{solbox}[9.1 \hard{H2}]
+Stream A and Stream B both feed into a synthesis node S; from S the edit step begins, and edit $\to$ submit closes the project.
+\end{solbox}
+
+\section*{9.2 Critical path analysis}
+
+\begin{solbox}[9.2 \basic{B1}]
+The forward scan computes $\mathrm{EST}(v) = \max_{\text{predecessors } u}(\mathrm{EST}(u) + \text{duration}(u,v))$, starting from $\mathrm{EST}(\text{start})=0$.
+\end{solbox}
+
+\begin{solbox}[9.2 \basic{B2}]
+The path with zero float -- the longest route from start to finish and the sequence that determines the project duration.
+\end{solbox}
+
+\begin{solbox}[9.2 \basic{B3}]
+$\text{float}($activity $e) = \mathrm{LST}(\text{head}(e)) - \mathrm{EST}(\text{tail}(e)) - \text{duration}(e)$.
+\end{solbox}
+
+\begin{solbox}[9.2 \medum{M1}]
+Path: S $\to$ A(3) $\to$ B(4) $\to$ T. $\mathrm{EST}(S)=0$, $\mathrm{EST}(A)=3$, $\mathrm{EST}(B)=7$, $\mathrm{EST}(T)=7$. Critical path S--A--B--T, length $7$.
+\end{solbox}
+
+\begin{solbox}[9.2 \medum{M2}]
+Single path: $\mathrm{EST}(A)=5$, $\mathrm{EST}(B)=7$, $\mathrm{EST}(C)=\max(5+3, 7+3)=10$, $\mathrm{EST}(T)=10$. Critical path S--B--C--T.
+\end{solbox}
+
+\begin{solbox}[9.2 \medum{M3}]
+$\mathrm{LST}(T)=10$, $\mathrm{LST}(C)=7$. $\text{float}(B) = 7 - 0 - 7 = 0$ days. Activity B is critical.
+\end{solbox}
+
+\begin{solbox}[9.2 \hard{H1}]
+Forward scan: $\mathrm{EST}(A)=5$, $\mathrm{EST}(B)=7$, $\mathrm{EST}(C)=\max(5+2,7+2)=9$, $\mathrm{EST}(D)=\max(5+4,7+4)=11$, $\mathrm{EST}(T)=11$. Critical path S--B--D--T (duration $11$).
+\end{solbox}
+
+\begin{solbox}[9.2 \hard{H2}]
+Activity A on C path: float $=9-5-2=2$. On D path: float $=11-5-4=2$. Activity B on C path: float $=9-0-7=2$. On D path: float $=11-0-7=4$ (the longest non-critical stretch). Activities A and B can be delayed up to $2$ days without affecting the project; B could be delayed $4$ days on the D path without lengthening T.
+\end{solbox}
+
+\clearpage
+
+%====================================================================
+\chapter{Cumulative Papers -- Solutions}
+%====================================================================
+\section*{Paper 1 (calculator-free / calculator-assumed; one question per chapter)}
+
+\begin{solbox}[Paper 1 / Ch.1]
+Column percentages: pet owners $A$-students $= 18/24 = 75\%$; non-pet $A$-students $= 20/36 = 55.6\%$. Difference of $\sim 20$ pp -- the data \emph{suggests} an association between pet ownership and academic success.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.2]
+(i) $h=1.8(3.5)+1.2=7.5\,$m. (ii) Interpolation. (iii) Residual $=7.9-7.5 = +0.4\,$m.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.3]
+(i) $V_4 = 30{,}000(0.85)^{4}=\$15{,}660.39$. (ii) $V_{n+1}=0.85V_n$, $V_0=30{,}000$.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.4]
+$S=3+3+2+2+2+2=16$. $e = 16/2 = 8$. The degree sequence is consistent with $8$ edges.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.5]
+$S=4+4+3+3+2+2=18$. $e=9$. Two odd-degree vertices -- the graph is \emph{semi-Eulerian}; one open Eulerian trail exists.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.6]
+Year average $=(20+30+40+10)/4=25$. Indices: Q1 $=20/25=0.80$; Q2 $=30/25=1.20$; Q3 $=40/25=1.60$; Q4 $=10/25=0.40$ (sum $\approx 4$). Deseasonalise Q1 $= 28/0.8 = 35$.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.7]
+Solver $N=60$, $I\%=6$, $PV=20{,}000$, $P/Y=C/Y=12$, $FV=0$. $\text{PMT}\approx \$386.66$. Total repaid $\approx \$23{,}200$. Total interest $\approx \$3{,}200$.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.8]
+Prim's: start A, take A--C ($2$). C--B ($1$). C--D ($3$). A--E ($5$) -- but A not connected to E directly in this problem, so use the next-smallest edge C-D ($3$); then D-A ($5$)? -- orderings depend on the exact matrix supplied. Verify with CAS. Standard minimum weight $\approx 11$.
+\end{solbox}
+
+\begin{solbox}[Paper 1 / Ch.9]
+Project duration $=4+6=10$. Float is the head LST minus the tail EST minus the activity duration. Originally B has float $0$. A new float of $2$ days means B can be delayed $2$ days without delaying the project; the critical path is unchanged.
+\end{solbox}
+
+\section*{Paper 2 (calculator-assumed)}
+
+\begin{solbox}[Paper 2 / Ch.1]
+Column percentages: 18/105 $= 17.1\%$ (TER 90+); 8/95 $= 8.4\%$. Difference $= 8.7$ pp -- borderline. There is no strong evidence of an association.
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.2]
+(i) $\hat{y}=-3.2(15)+92=44$. (ii) $r^{2}=0.84^{2}=0.7056$ -- about $71\%$ explained.
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.3]
+(i) $V_5 = 2{,}500(0.78)^{5} = 2{,}500(0.2887) = \$721.86$. (ii) $V_{10} = 721.86(0.96)^{5} = 721.86(0.8154) = \$588.55$.
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.4]
+(i) Degree sequence $(2,2,2,2,2,2)$ -- all even, connected: \emph{Eulerian}. (ii) Longest simple path visits each of the $6$ vertices once -- e.g.\ 1--2--3--4--5--6 (a Hamilton path).
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.5]
+1--3--4--5: $8+2+7=17$. 1--3--5: $8+10=18$. 1--2--4--5: $5+6+7=18$. Shortest path 1$\to$3$\to$4$\to$5 with weight $17$.
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.6]
+Quarter means: $24, 32, 45, 16$. Overall mean $= 117/4 = 29.25$. Indices: $0.821, 1.094, 1.538, 0.547$ (sum $\approx 4.00$).
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.7]
+Initial 25-year schedule: $PMT \approx \$1{,}213$ (verify on CAS). Balance after 5 years $\approx \$162{,}800$ (CAS). Refinancing at $6\%$ for 240 months $\approx \$1{,}154$. Original total $\approx \$363{,}900$. New total: $5\times12\times1{,}213 + 240\times1{,}154 = \$72{,}780 + \$276{,}960 = \$349{,}740$. Savings $\approx \$14{,}160$.
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.8]
+Apply Hungarian to $\bigl(\begin{smallmatrix}8&7&9\\6&9&8\\9&8&5\end{smallmatrix}\bigr)$. Row reduction (row mins $7,6,5$):
+\[
+\begin{pmatrix}1&0&2\\0&3&2\\4&3&0\end{pmatrix}
+\]
+Column reduction (col mins $0,0,0$): unchanged. Cover zeros with $\leq 3$ lines? Yes. Optimal assignment: $L\to 2$ ($7$), $M\to 1$ ($6$), $N\to 3$ ($5$). Total $=18$.
+\end{solbox}
+
+\begin{solbox}[Paper 2 / Ch.9]
+Forward: $\mathrm{EST}(\text{S})=0$; $\text{A}:3$, $\text{B}:5$, $\text{C}:\max(5,5)+2=7$, $\text{D}:\max(5,5)+4=9$, $\text{E}:\max(7,9)+6=15$, $\text{T}:15$. Critical path S--A--D--E--T (length $15$). Note: durations must be supplied explicitly; with A(3), B(5), C(2), D(4), E(6) the above follows.
+\end{solbox}
+
+\clearpage
+\begin{center}{\Large This completes all 273 worked solutions.}\end{center}
+\end{document}

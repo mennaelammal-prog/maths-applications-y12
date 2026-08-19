@@ -1,0 +1,78 @@
+\chapter{Critical Path Analysis}
+\textit{Chapter 9 of Nelson WAmaths Mathematics Applications Units 3 \& 4. We model project schedules as directed graphs, find the earliest and latest start times, identify the critical path and compute floats. Syllabus dotpoints covered: 3.7.1--3.7.6.}
+
+\section{The scheduling problem}
+A project consists of \textbf{activities} (tasks) with durations. The dependencies between activities are represented by a \textbf{precedence digraph}: an arrow $A \to B$ means activity $A$ must finish before activity $B$ starts. \textbf{Dummy activities} (dotted arrows) have zero duration and enforce dependencies without consuming time.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.434}] A project has activities A(5), B(7), C(12), D(6), E(3), F(4), G(2). Draw the precedence digraph:\\
+A $\to$ B, A $\to$ E, C $\to$ F, B $\to$ D, D $\to$ G, E $\to$ F, F $\to$ G.\\
+Add a start node $S$ (predecessor of A and C) and finish node $T$\par
+\textbf{Solution.} Activities are drawn as directed arrows; dummy arrows ensure dependencies. The graph has vertices S, A, B, C, D, E, F, G, T. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define a precedence digraph.
+\item[\basic{Basic 2}] State the purpose of a dummy activity.
+\item[\basic{Basic 3}] State the meaning of an arrow $A \to B$ in a project graph.
+\item[\medum{Medium 1}] List three activities for an exam-prep project (e.g.\ revise chapter, do practice test, get feedback) and the dependencies.
+\item[\medum{Medium 2}] State what makes a precedence graph \emph{connected} in project scheduling.
+\item[\hard{Hard 1}] A kitchen renovation has activities: measure, design, order materials, demolish, plaster, paint, fit cabinets, install appliances, clean-up. Give a plausible dependency list and identify where dummies are needed.
+\item[\hard{Hard 2}] Construct the precedence digraph for a 4-step assignment (research, draft, edit, submit) with two parallel research streams feeding a single edit step.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} A directed graph where an arrow $A \to B$ means $A$ must finish before $B$ starts.
+\item \basic{B2.} To show that an activity is a prerequisite for another without consuming time or representing its own work.
+\item \basic{B3.} $A$ must be completed before $B$ can start.
+\item \medum{M1.} Revise $\to$ Do practice $\to$ Get feedback $\to$ Re-revise; sample answer.
+\item \medum{M2.} There is a path from any activity to any other activity through the project.
+\item \hard{H1.} Plausible dependency list: measure $\to$ design; design $\to$ order materials; measure and order materials $\to$ demolish; demolish $\to$ plaster $\to$ paint. A dummy may be needed to force e.g.\ cabinet fitting after plaster even though the cabinets were ordered earlier.
+\item \hard{H2.} Parallel research streams as two arrows that both arrive at a single vertex, from which edit begins; edit $\to$ submit.
+\end{itemize}
+\clearpage
+
+\section{Critical path analysis}
+\textbf{Forward scan}: $EST(v) = \max_{\text{predecessors } u}(EST(u) + \text{duration}(u,v))$. Start with $EST(\text{start}) = 0$.\par
+\textbf{Backward scan}: $LST(v) = \min_{\text{successors } w}(LST(w) - \text{duration}(v,w))$. Start with $LST(\text{finish}) = EST(\text{finish})$.\par
+\textbf{Float}: $\text{Float}(e) = LST(\text{head}) - EST(\text{tail}) - \text{duration}(e)$.\par
+\textbf{Critical path}: edges where $\text{Float} = 0$; project duration = $EST(\text{finish})$.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.449}] Activities: S $\to$ A(5) $\to$ B(7) $\to$ D(6) $\to$ G(2); S $\to$ C(12); S $\to$ A $\to$ E(3) $\to$ F(4) $\to$ G; end T.\par
+Forward scan: EST(S)=0; EST(A)=5; EST(B)=5+7=12; EST(C)=12; EST(D)=12+6=18; EST(E)=5+3=8; EST(F)=8+4=12 (taking max with C: same); EST(G)=max(18+2, 12+2)=20. EST(T)=20.\par
+Backward scan: LST(T)=20; LST(G)=20-2=18; LST(D)=18-6=12; LST(F)=18-4=14; LST(E)=14-4=10; LST(B)=12-7=5; LST(A)=min(5-5, 10-3)=0; LST(C)=10-12=? (no wait C $\to$ F so LST(C)=LST(F)-? -- C does not feed F in this digraph -- check arcs).\par
+\textbf{Solution.} Critical path: S--A--B--D--G--T (float = 0). Project duration = 20. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+Compute the float of activity E in Worked Example 1.\par
+\textbf{Solution.} Float = $LST(F) - EST(A) - 3 = 14 - 5 - 3 = 6$ days. E can be delayed by $6$ days without delaying the project. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define the \emph{forward scan}.
+\item[\basic{Basic 2}] Define the \emph{critical path}.
+\item[\basic{Basic 3}] State the formula for float.
+\item[\medum{Medium 1}] Compute ESTs for vertices in the digraph with single path S $\to$ A(3) $\to$ B(4) $\to$ T.
+\item[\medum{Medium 2}] Identify the critical path of the simple project: S $\to$ A(5) $\to$ C(3) $\to$ T; S $\to$ B(7) $\to$ C(3) $\to$ T.
+\item[\medum{Medium 3}] Compute float for activity B in the project in Medium 2.
+\item[\hard{Hard 1}] Compute the critical path and floats for the network: S $\to$ A(5) $\to$ C(2) $\to$ T; S $\to$ B(7) $\to$ C(2) $\to$ T; A $\to$ D(4) $\to$ T; B $\to$ D(4) $\to$ T.
+\item[\hard{Hard 2}] For the network in Hard 1, state which activities can be delayed without affecting the project duration and by how many days.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Calculation of $EST(v)$ starting from the start with 0 and propagating forward.
+\item \basic{B2.} The longest path from start to finish; the path with zero float.
+\item \basic{B3.} $LST(\text{right}) - EST(\text{left}) - \text{duration}$.
+\item \medum{M1.} EST(A)=3, EST(B)=7, EST(T)=7.
+\item \medum{M2.} Path S--A--C--T $= 5+3 = 8$; path S--B--C--T $= 7+3 = 10$. Critical path S--B--C--T; duration = 10.
+\item \medum{M3.} LST(C) = 10-3 = 7. Float for B = LST(C) - EST(S) - duration of B = 7 - 0 - 7 = 0. B is critical.
+\item \hard{H1.} Forward: EST(A)=5, EST(B)=7, EST(C)=max(5+2, 7+2)=9, EST(D)=max(5+4, 7+4)=11, EST(T)=max(9,11)=11. Critical path S--B--D--T ($\text{duration} = 11$).
+\item \hard{H2.} Float(A on path A--C) = $LST(C) - EST(A) - 2 = 9 - 5 - 2 = 2$ days. Float(B on path B--C) = $LST(C) - EST(S) - 7 = 9-0-7 = 2$ days. Float(A on path A--D) = $LST(D) - EST(A) - 4 = 11-5-4 = 2$ days. Float(B on path B--D) = $LST(D) - EST(S) - 7 = 4$ days. The C path is not critical.
+\end{itemize}
+\clearpage

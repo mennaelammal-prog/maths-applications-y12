@@ -1,0 +1,175 @@
+\chapter{Time Series Analysis}
+\textit{Chapter 6 of Nelson WAmaths Mathematics Applications Units 3 \& 4. We smooth time-series plots with moving averages, calculate seasonal indices and use a least-squares trend line for forecasting. Syllabus dotpoints covered: 3.4.1--3.4.8.}
+
+\section{Time series data and time series plots}
+A \textbf{time series} is a sequence of data points recorded at successive, equally-spaced points in time. The four components are: \textbf{trend}, \textbf{seasonal variation}, \textbf{irregular fluctuations} and occasional \textbf{outliers}.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.227]} Identify the trend, seasonality and one outlier in the quarterly coffee-shop sales:\begin{center}\begin{tabular}{lcccc}\toprule
+Quarter & Q1 & Q2 & Q3 & Q4 \\ \midrule
+2019 & 24 & 28 & 36 & 30 \\
+2020 & 26 & 30 & 39 & 32 \\ \bottomrule\end{tabular}\end{center}
+\textbf{Solution.} Trend: upward over 2019--2020. Seasonality: Q3 highest, Q1 lowest (winter). Outliers: none obvious. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] List the four components of a time-series plot.
+\item[\basic{Basic 2}] State the meaning of \emph{trend} in a time-series plot.
+\item[\basic{Basic 3}] State whether a constant linear increase over 5 years is \emph{trend} or \emph{seasonality}.
+\item[\medum{Medium 1}] A monthly ice-cream-sales series rises each January and falls each July. Name the component.
+\item[\medum{Medium 2}] A sudden doubling of sales in one particular week is most likely due to which component?
+\item[\medum{Medium 3}] Sketch a description of a time-series plot that has a downward trend with a strong Q4 peak each year.
+\item[\hard{Hard 1}] A time series has a gentle upward trend, no seasonality but a single huge spike in October. Identify the irregular component and the outlier.
+\item[\hard{Hard 2}] A series has a clear 12-month cycle and a steady upward trend over 5 years. Identify each component and propose which one dominates.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} Trend; seasonal variation; irregular fluctuations; outliers.
+\item \basic{B2.} The long-term direction of the data.
+\item \basic{B3.} Trend (linear).
+\item \medum{M1.} Seasonal variation -- a regular Q1 peak (summer in Australia).
+\item \medum{M2.} An outlier or irregular fluctuation.
+\item \medum{M3.} Trend line slopes down; bars rise at the right end and are highest in Q4 every year.
+\item \hard{H1.} Spike in October: outlier (or irregular fluctuation if we choose to keep it in the data).
+\item \hard{H2.} Trend: upward. Seasonality: 12-month cycle. They are independent: trend dominates over the long run.
+\end{itemize}
+\clearpage
+
+\section{Moving averages}
+To estimate the underlying trend, average consecutive points. For an \textbf{odd}-order average (3 or 5), the average is centred on the middle point: $\dfrac{x_1+x_2+x_3}{3}$.
+
+For an \textbf{even}-order average, the centred value lies \emph{between} two periods. The fast formula for a 4-point centred moving average is
+\[
+\text{4-point centred at period }2.5 = \frac{0.5\,x_1 + x_2 + x_3 + x_4 + 0.5\,x_5}{4}.
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.245]} For sales data $8.95,\,10,\,2.88,\,5.6,\,12.5$ compute the 4-point centred moving average centred on period 3.\par
+\textbf{Solution.} $\dfrac{0.5(8.95)+10+2.88+5.6+0.5(12.5)}{4} = \dfrac{4.475+10+2.88+5.6+6.25}{4} = \dfrac{29.205}{4} = 7.301$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+Compute the 3-point moving average centred on period 4 for the data $10, 14, 12, 9, 16$.\par
+\textbf{Solution.} $\dfrac{12+9+16}{3} = \dfrac{37}{3} = 12.33$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the centred moving average for data $4, 8, 12, 6, 10$ at period 3 using a 3-point average.
+\item[\basic{Basic 2}] State the purpose of smoothing with moving averages.
+\item[\basic{Basic 3}] State one limitation of moving-average smoothing.
+\item[\medum{Medium 1}] Use the 5-point average formula with $x_1=5$, $x_2=10$, $x_3=14$, $x_4=12$, $x_5=16$ to find the value centred on period 3.
+\item[\medum{Medium 2}] For quarterly data with values $20, 25, 30, 35, 28, 32$, calculate the 4-point centred moving average for period 3.
+\item[\hard{Hard 1}] A series has $10$ quarterly values. Explain why the centred moving average is unavailable for periods $1$, $2$ and the last two periods. Identify what is usually done instead.
+\item[\hard{Hard 2}] Show by calculation that the 4-point centred formula equals the average of two consecutive 4-point averages.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $\dfrac{8+12+6}{3}=8.67$.
+\item \basic{B2.} To remove short-term noise and reveal the trend.
+\item \basic{B3.} The first and last points lose their moving average.
+\item \medum{M1.} $\dfrac{5+10+14+12+16}{5}=11.4$.
+\item \medum{M2.} $\dfrac{0.5(20)+25+30+35+0.5(28)}{4}=\dfrac{10+25+30+35+14}{4}=\dfrac{114}{4}=28.5$.
+\item \hard{H1.} Centred values need points on both sides; missing endpoints are dropped. Trend is often extrapolated.
+\item \hard{H2.} Two averages $\frac{20+25+30+35}{4} = 27.5$ and $\frac{25+30+35+28}{4}=29.5$, centred between periods 2.5 and 3.5; their average is $28.5$ for period 3.
+\end{itemize}
+\clearpage
+
+\section{Seasonal adjustment}
+The \textbf{seasonal index} $SI_t$ for a season $t$ is
+\[
+SI_t = \frac{\text{actual average for season }t}{\text{average for the cycle}} = \frac{x_t}{\overline x}.
+\]
+The seasonal indices sum to the number of seasons per cycle. A \textbf{deseasonalised} value is
+\[
+\text{deseasonalised} = \frac{\text{actual}}{SI}.
+\]
+To re-seasonalise, multiply by the index for the season.
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.269]} Quarterly car-sales data (one full year): Q1 $= 5$, Q2 $= 7$, Q3 $= 9$, Q4 $= 3$. Calculate the seasonal indices.\par
+\textbf{Solution.} Year average $ = \dfrac{5+7+9+3}{4}=6$. Seasonal indices:
+\begin{itemize}[leftmargin=*]
+\item Q1: $5/6 = 0.83$
+\item Q2: $7/6 = 1.17$
+\item Q3: $9/6 = 1.50$
+\item Q4: $3/6 = 0.50$
+\end{itemize}
+Sum $= 4$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A deseasonalised value is $\$200$ and the season is Q3 ($SI= 1.50$). Predict the actual value.\par
+\textbf{Solution.} Actual $= 200 \times 1.50 = \$300$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the formula for a seasonal index.
+\item[\basic{Basic 2}] State the property of the indices (sum equals $\_\_\_\_$).
+\item[\basic{Basic 3}] State the deseasonalisation formula.
+\item[\medum{Medium 1}] Quarterly data totals: Q1=140, Q2=60, Q3=80, Q4=120. Find the seasonal indices.
+\item[\medum{Medium 2}] An actual figure for Q1 is 240 and $SI_{Q1} = 1.20$. Find the deseasonalised value.
+\item[\medum{Medium 3}] A deseasonalised figure is $50$ and the actual is $65$. Find the seasonal index.
+\item[\hard{Hard 1}] Quarterly data for two years:
+\begin{itemize}[leftmargin=*]
+\item 2019: 18, 22, 26, 14.
+\item 2020: 21, 24, 28, 16.
+\end{itemize}
+Calculate the seasonal indices (average each quarter across the two years and divide by the overall average).
+\item[\hard{Hard 2}] State what happens to the seasonal indices if a single anomalous quarter is removed and the indices are recomputed.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $SI = \dfrac{\text{actual}}{\text{average for the cycle}}$.
+\item \basic{B2.} Sum of $SI$ equals the number of seasons per cycle.
+\item \basic{B3.} $\text{deseasonalised} = \dfrac{\text{actual}}{SI}$.
+\item \medum{M1.} Average $= (140+60+80+120)/4 = 100$. Indices: $1.40, 0.60, 0.80, 1.20$.
+\item \medum{M2.} Deseasonalised $= 240 / 1.20 = 200$.
+\item \medum{M3.} $SI = 65/50 = 1.30$.
+\item \hard{H1.} Q1 mean $= 19.5$, Q2 $= 23$, Q3 $= 27$, Q4 $= 15$. Overall $= 21.125$. Indices $= 0.923, 1.089, 1.278, 0.710$ (sum $\approx 4$).
+\item \hard{H2.} Indices readjust; the overall pattern becomes smoother.
+\end{itemize}
+\clearpage
+
+\section{Least-squares trend lines}
+After deseasonalising, fit a least-squares trend line
+\[
+\hat{y} = ax + b
+\]
+and use it to forecast future (deseasonalised) values. Final forecasts are obtained by multiplying the prediction by the appropriate seasonal index:
+\[
+\text{forecast}_{\text{season t}} = \hat{y}_{\text{future x}} \times SI_t.
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.281]} Deseasonalised sales for 8 quarters are $5,10,12,28,26,25,31,27$. The CAS gives $y = 3.524x + 4.643$. Forecast period 9 (Q1) and re-seasonalise with $SI_{Q1} = 0.92$.\par
+\textbf{Solution.} $\hat{y}_9 = 3.524(9) + 4.643 = 36.36$. Forecast $= 36.36 \times 0.92 = 33.45$. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the formula used to forecast an actual value from a trend line.
+\item[\basic{Basic 2}] State one rule about the reliability of trend-line forecasts.
+\item[\basic{Basic 3}] Define deseasonalised data.
+\item[\medum{Medium 1}] A trend line is $\hat{y} = 2.5x + 12$. Forecast period $6$ and re-seasonalise with $SI = 1.05$.
+\item[\medum{Medium 2}] A trend line is $\hat{y} = -1.4x + 28$. Forecast period $5$ and re-seasonalise with $SI = 0.80$.
+\item[\hard{Hard 1}] Use the trend line $\hat{y} = 3.524x + 4.643$ to forecast period $10$ (Q2 of next year) using $SI_{Q2} = 1.05$. Explain whether this forecast is reliable.
+\item[\hard{Hard 2}] A different trend line gives $\hat{y} = 4x + 6$. Forecast one season ahead using $SI = 0.95$. Comment on the difference if the trend line was fitted on data ending at period $8$.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $\text{forecast} = \hat{y} \times SI$.
+\item \basic{B2.} Forecasts for periods close to the data range (typically within one cycle of the end) are more reliable.
+\item \basic{B3.} Actual values with the seasonal effect removed.
+\item \medum{M1.} $\hat{y}_6 = 2.5(6)+12 = 27$. Forecast $= 27 \times 1.05 = 28.35$.
+\item \medum{M2.} $\hat{y}_5 = -1.4(5)+28 = 21$. Forecast $= 21 \times 0.80 = 16.8$.
+\item \hard{H1.} $\hat{y}_{10}=3.524(10)+4.643 = 39.88$. Re-seasonalised $= 39.88 \times 1.05 = 41.88$. Forecast is for one period ahead -- relatively reliable.
+\item \hard{H2.} $\hat{y}_{\text{next}} = 4 \times 9 + 6 = 42$. Forecast $= 42 \times 0.95 = 39.9$. Period $9$ is just after period $8$, so the forecast is interpolation in $x$ -- reliable.
+\end{itemize}
+\clearpage

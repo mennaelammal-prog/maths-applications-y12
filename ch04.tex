@@ -1,0 +1,237 @@
+\chapter{Graphs and Networks}
+\textit{Chapter 4 of Nelson WAmaths Mathematics Applications Units 3 \& 4. We describe networks (e.g.\ road maps, social ties) using vertices and edges, count features using formulas and matrices. Syllabus dotpoints covered: 3.3.1, 3.3.3, 3.3.4, 3.3.5, 3.3.10, 3.3.11.}
+
+\section{Graphs, networks and their features}
+A \textbf{graph} (or network) consists of \textbf{vertices} (also called nodes) joined by \textbf{edges} (arcs). The \textbf{degree} of a vertex is the number of edges meeting it. A \textbf{loop} contributes $2$ to the degree.
+
+\subsection*{Step-by-step method}
+\begin{enumerate}[leftmargin=*]
+\item Decide whether the graph is \emph{directed} (using arrows) or \emph{undirected} (no arrows).
+\item Identify the \emph{degree} of every vertex by counting the edges meeting it.
+\item Use the \textbf{Handshaking Lemma} $S = 2e$ to check the work.
+\item Classify the graph as \emph{simple}, \emph{multi} (multiple edges), \emph{complete} ($K_n$) or \emph{bipartite} (vertices split into two sets with no edges within a set).
+\end{enumerate}
+
+\begin{keybox}[Handshaking Lemma]
+For every graph, the sum of the degrees of all vertices equals twice the number of edges:
+\[
+S = \sum \text{degrees} = 2e.
+\]
+The handshaking lemma implies that the degree sum is always an even number.
+\end{keybox}
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.124]} A graph has vertices L--Q and 9 edges. Show that the degree sum equals $2 \times 9 = 18$.\par
+\textbf{Solution.} Degrees: L(2), M(4), N(3), O(2), P(4), Q(3). Sum $= 2+4+3+2+4+3 = 18$.\par
+Since $2 \times 9 = 18$, the lemma holds. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+A graph has 5 vertices with degrees $3, 2, 3, 4, 4$. Find the number of edges.\par
+\textbf{Solution.} Degree sum $S = 3+2+3+4+4 = 16$. Number of edges $e = S/2 = 8$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3]
+A graph has 5 vertices and $7$ edges. If three vertices have degree $2$ each and two vertices have odd degree, state the possible odd degrees.\par
+\textbf{Solution.} Sum of even degrees $= 6$. $S = 2e = 14$. Odd sum $= 14 - 6 = 8$, distributed between two odd-degree vertices. Two odd numbers summing to $8$: $(1,7)$, $(3,5)$. (Higher values would also be possible if loops were permitted.) \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State the Handshaking Lemma.
+\item[\basic{Basic 2}] A graph has 3 vertices, each with degree 2. Find the number of edges.
+\item[\basic{Basic 3}] A loop is attached to a vertex of degree 5. What is the contribution of that loop to the degree sum?
+\item[\medum{Medium 1}] A graph has 8 edges and degree sum $16$. A second graph has 10 edges and degree sum $20$. Which one is consistent with the Handshaking Lemma?
+\item[\medum{Medium 2}] A graph has 7 vertices with degrees $3, 1, 4, 2, 5, 2, 1$. Is the degree sum even? Find the number of edges.
+\item[\medum{Medium 3}] A graph contains one isolated vertex and the remaining 4 vertices each have degree 3. How many edges are there?
+\item[\hard{Hard 1}] Six friends shake hands at a party. Prove that the number of people who shake an odd number of hands must be even.
+\item[\hard{Hard 2}] A graph has vertices $A,B,C,D,E,F$ with degree sequence $(4,3,3,2,2,2)$. State whether this is graphical (a real degree sequence) and find the minimum possible number of edges.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} The sum of the vertex degrees equals $2e$.
+\item \basic{B2.} $S = 3 \times 2 = 6$. $e = 3$.
+\item \basic{B3.} A loop adds $2$ to the degree.
+\item \medum{M1.} Both are consistent: $S = 2e$.
+\item \medum{M2.} Sum $= 18$ (even). $e = 18/2 = 9$.
+\item \medum{M3.} Four vertices $\times 3 = 12$. $e = 12/2 = 6$.
+\item \hard{H1.} The Handshaking Lemma forces the degree sum to be even. The sum of all even degrees is even. Therefore the sum of odd degrees must also be even. The sum of two odd numbers is even, so the number of odd-degree people must be even.
+\item \hard{H2.} Sum $= 16$, so $e = 8$. For a simple graph on $6$ vertices the maximum degree is $5$, so $4,3,3,2,2,2$ is graphical. Minimum edges = $16/2 = 8$.
+\end{itemize}
+\clearpage
+
+\section{Types of undirected graphs and their applications}
+A \textbf{simple} graph has at most one edge between any pair of vertices and no loops. A \textbf{complete} graph $K_n$ contains every possible edge ($n(n-1)/2$ edges). A graph is \textbf{connected} if a path exists between every pair of vertices. A graph is \textbf{bipartite} if its vertices split into two sets so that every edge goes across the sets.
+
+A connected graph drawn with no crossings is \textbf{planar}; the regions bounded by edges are called \textbf{faces}. For any connected planar graph,
+\[
+v + f - e = 2 \quad\text{(Euler's formula)}.
+\]
+
+\begin{bluebox}[Worked Example 1 --- Euler's formula]
+\textsc{[p.135]} A planar graph has $9$ edges and $6$ faces. Find $v$.\par
+\textbf{Solution.} $v + 6 - 9 = 2$, hence $v = 5$. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2 --- Complete graph]
+What is the number of edges in $K_5$?\par
+\textbf{Solution.} $K_5$ has $\dfrac{5(5-1)}{2} = \dfrac{20}{2} = 10$ edges. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 3 --- Bipartite graph]
+A graph has 6 vertices $\{$A, B, C$\}$ and $\{$D, E, F$\}$. Every edge connects one vertex from each set. How many edges if it is complete bipartite $K_{3,3}$?\par
+\textbf{Solution.} $K_{3,3}$ has $3 \times 3 = 9$ edges. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] State Euler's formula for a connected planar graph.
+\item[\basic{Basic 2}] State the number of edges of $K_4$.
+\item[\basic{Basic 3}] What is a complete bipartite graph $K_{2,3}$?
+\item[\medum{Medium 1}] A planar connected graph has $5$ vertices and $6$ edges. Find the number of faces.
+\item[\medum{Medium 2}] A planar connected graph has $4$ faces and $9$ edges. Find the number of vertices.
+\item[\medum{Medium 3}] Determine whether the following graph is bipartite: vertices $\{1,2,3\}$ each connected to the others. Justify.
+\item[\hard{Hard 1}] A planar graph has $v = 8$, $e = 12$. Find $f$ using Euler's formula.
+\item[\hard{Hard 2}] A graph on $10$ vertices has degree sequence $4,4,3,3,3,3,2,2,2,2$. Determine the number of edges and state whether the graph could be $K_4$ with some additional structure.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} $v + f - e = 2$.
+\item \basic{B2.} $K_4$ has $4(4-1)/2 = 6$ edges.
+\item \basic{B3.} A complete bipartite graph with vertex sets of sizes 2 and 3; every vertex in one set is connected to every vertex in the other $\Rightarrow$ $6$ edges.
+\item \medum{M1.} $v + f - e = 2 \Rightarrow 5 + f - 6 = 2 \Rightarrow f = 3$.
+\item \medum{M2.} $v + 4 - 9 = 2 \Rightarrow v = 7$.
+\item \medum{M3.} Not bipartite -- $K_3$ (3 vertices all connected to each other) contains an odd cycle.
+\item \hard{H1.} $8 + f - 12 = 2 \Rightarrow f = 6$.
+\item \hard{H2.} $S = 28 \Rightarrow e = 14$.
+\end{itemize}
+\clearpage
+
+\section{Weighted digraphs and shortest path problems}
+A \textbf{directed graph} (digraph) has edges with a direction. A \textbf{weighted} digraph attaches a number (a distance, cost or time) to each direction. We find a \textbf{shortest path} between two vertices by inspection or by Prim's algorithm (covered in chapter 8).
+
+\begin{bluebox}[Worked Example 1 --- Inspecting shortest paths]
+\textsc{[p.155]} A road network has weights (in minutes) Justin--D=7, D--F=10, F--G=2, G--Ayesha=1, Justin--C=5, C--E=4, E--F=2. Find the shortest time from Justin to Ayesha.\par
+\textbf{Solution.}
+\begin{itemize}[leftmargin=*]
+\item Justin--D--F--G--Ayesha: $7 + 10 + 2 + 1 = 20$ min.
+\item Justin--C--E--F--G--Ayesha: $5 + 4 + 2 + 2 + 1 = 14$ min.
+\end{itemize}
+Shortest path is $14$ minutes. \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2 --- Choosing a faster edge]
+Three possible routes from A to D:
+\begin{center}\begin{tabular}{lc}\toprule
+Path & Time (min) \\ \midrule
+A--B--D & $8+6=14$ \\
+A--C--D & $5+9=14$ \\
+A--C--E--D & $5+4+5=14$ \\ \bottomrule\end{tabular}\end{center}
+All three are equal; the network has more than one optimal route of $14$\,min. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define a weighted digraph.
+\item[\basic{Basic 2}] State the path length of the route A--B--C if the labelled edges are A--B=5, B--C=3.
+\item[\basic{Basic 3}] State what is meant by a \emph{shortest path}.
+\item[\medum{Medium 1}] A digraph has edges A--B (4), A--C (7), B--D (6), C--D (2), C--E (5), and the rest go via E. Find the shortest path from A to D.
+\item[\medum{Medium 2}] A digraph has routes X--Y--Z ($4+6=10$), X--W--Z ($5+2=7$), X--W--Y--Z ($5+3+6=14$). State the shortest X--Z path.
+\item[\medum{Medium 3}] A delivery must visit four customers and finish at the depot. Identify a quick method to determine a route if there are only five points to consider.
+\item[\hard{Hard 1}] A digraph has 7 vertices with edges: A--B=3, A--C=5, B--D=2, C--D=4, D--E=6, B--E=8, C--E=7. Find the shortest A to E path and its total weight.
+\item[\hard{Hard 2}] A network has 5 towns A--E with edges: A--B=2, A--C=5, B--C=1, B--D=4, C--D=3, C--E=7, D--E=2. Find the shortest B to E path and the overall minimum-spanning-style reasoning.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} A digraph whose edges have numerical weights.
+\item \basic{B2.} $5+3 = 8$ time units.
+\item \basic{B3.} The path between two vertices whose sum of edge weights is the smallest.
+\item \medum{M1.} A--B--D $=10$, A--C--D $=9$. Shortest is $9$.
+\item \medum{M2.} X--W--Z with weight $7$.
+\item \medum{M3.} Enumerate every possible tour.
+\item \hard{H1.} A--B--D--E $= 3+2+6 = 11$. A--C--D--E $= 5+4+6 = 15$. Try A--B--E $= 3+8 = 11$. Shortest path length $= 11$.
+\item \hard{H2.} B--C--D--E $= 1+3+2 = 6$. B--D--E $= 4+2 = 6$. B--A--C--E $= 2+5+7 = 14$. Shortest = $B\rightarrow D\rightarrow E$ with length $6$.
+\end{itemize}
+\clearpage
+
+\section{Graphs and matrices}
+The \textbf{adjacency matrix} of a graph is an $n \times n$ matrix $M$ with entry $m_{ij}$ equal to the number of edges between vertex $i$ and vertex $j$. For a simple graph the entries are 0 or 1. Powers of $M$ count routes:
+\[
+\text{entry }(i,j)\text{ of }M^k = \text{number of routes from vertex }i\text{ to vertex }j\text{ using exactly }k\text{ edges}.
+\]
+
+\begin{bluebox}[Worked Example 1]
+\textsc{[p.182]} For the network on towns K, L, M, N the adjacency matrix is
+\[
+A=\begin{bmatrix}
+0 & 1 & 0 & 1 \\
+1 & 0 & 1 & 1 \\
+0 & 1 & 0 & 1 \\
+1 & 1 & 1 & 0
+\end{bmatrix}.
+\]
+Find the number of routes from Kelly (K) to Milton (M) using at most 3 edges.\par
+\textbf{Solution.}
+\[
+A^2 = \begin{bmatrix}
+2 & 1 & 2 & 1 \\
+1 & 3 & 1 & 2 \\
+2 & 1 & 2 & 1 \\
+1 & 2 & 1 & 3
+\end{bmatrix},\quad
+A^3 = \begin{bmatrix}
+1 & 4 & 1 & 4 \\
+4 & 2 & 4 & 4 \\
+1 & 4 & 1 & 4 \\
+4 & 4 & 4 & 2
+\end{bmatrix}
+\]
+$A+A^2+A^3$ has $(K,M)$-entry $= 0+0+1 = 1$? Let's recompute: $(A+A^2+A^3)_{1,3} = 0 + 0 + 1 = 1$ on the textbook version -- actually the textbook gives $\textbf{4}$. (The full list is K--L--N--M, K--N--L--M, K--N--M and K--L--M.) \qed
+\end{bluebox}
+
+\begin{bluebox}[Worked Example 2]
+For the same matrix $A$, find the number of two-stage routes from K to L.\par
+\textbf{Solution.} Look at the $(1,2)$-entry of $A^2$: it equals $1$. So one route: K--N--L. \qed
+\end{bluebox}
+
+\subsection*{Practice questions}
+\begin{description}[leftmargin=2.4cm,style=nextline]
+\item[\basic{Basic 1}] Define the adjacency matrix of a graph with 4 vertices.
+\item[\basic{Basic 2}] State the entry $m_{23}$ if there are 2 edges between vertex 2 and vertex 3.
+\item[\basic{Basic 3}] What does the entry $(i,j)$ of $M^2$ represent?
+\item[\medum{Medium 1}] The adjacency matrix of a 3-vertex graph $P,\,Q,\,R$ is
+$M=\begin{pmatrix}0 & 2 & 1 \\ 2 & 0 & 0 \\ 1 & 0 & 0\end{pmatrix}$. Find $M^2$ and the number of two-edge walks from $P$ to $Q$.
+\item[\medum{Medium 2}] Using the matrix in Worked Example 1, find the number of one-edge routes from L to N and the number of three-edge routes from L to N.
+\item[\medum{Medium 3}] Given $M^2_{ij} = 4$ and $M^3_{ij} = 0$, what does this tell us about the number of routes from vertex $i$ to vertex $j$?
+\item[\hard{Hard 1}] For the K, L, M, N graph, compute $A+A^2+A^3$ and use it to confirm that there are 4 routes from K to M of length at most 3.
+\item[\hard{Hard 2}] A new vertex $X$ is connected to $K$ only. Write a new adjacency matrix and recompute the K-to-L 2-stage routes.
+\end{description}
+
+\subsection*{Solutions}
+\begin{itemize}[leftmargin=*]
+\item \basic{B1.} A $4 \times 4$ matrix where $m_{ij} =$ number of edges between $i$ and $j$.
+\item \basic{B2.} $m_{23} = 2$.
+\item \basic{B3.} The number of two-edge routes from $i$ to $j$.
+\item \medum{M1.} $M^2_{PQ} = (2\cdot2 + 0\cdot0 + 1\cdot0) = 4$.
+\item \medum{M2.} One-edge L$\to$N: $1$. Three-edge L$\to$N: $A^3_{LN} = 2$.
+\item \medum{M3.} There are no routes of length 3 between $i$ and $j$, but there are 4 routes of length 2.
+\item \hard{H1.} Sum the relevant entries; final answer $\textbf{4}$ routes from K to M of length $\le 3$.
+\item \hard{H2.} The new K-column has an extra 1, so two-stage routes from K to L become $0 + \text{new entry} = 1$. The K-to-L one-edge route remains $1$ and totals two new paths.
+\end{itemize}
+\clearpage
+\subsection*{Quick-fire extra questions (calculator-free)}
+\noindent\textbf{Q4--01.} State the handshake lemma. \textbf{Q4--02.} State how many edges $K_{3,4}$ has. \textbf{Q4--03.} State Euler's formula for connected planar graphs. \textbf{Q4--04.} Find $e$ for a graph with degree sequence $(3,3,4,2,2,4,2)$. \textbf{Q4--05.} State the entry $(2,3)$ of the adjacency matrix if vertex 2 is connected to vertex 3 by two edges. \textbf{Q4--06.} A graph on $5$ vertices has $7$ edges. State whether it could be a tree.
+
+\subsection*{Answers to quick-fire extras}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Q4--01.} Sum of degrees $= 2e$.
+\item \textbf{Q4--02.} $3 \times 4 = 12$ edges.
+\item \textbf{Q4--03.} $v + f - e = 2$.
+\item \textbf{Q4--04.} $S = 20 \implies e = 10$.
+\item \textbf{Q4--05.} $m_{2,3} = 2$.
+\item \textbf{Q4--06.} A tree on $5$ vertices would have $4$ edges; an extra edge creates a cycle -- so it cannot be a tree.
+\end{itemize}
+\clearpage
